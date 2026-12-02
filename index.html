@@ -656,7 +656,7 @@ const postUrl=p=>p.u;
 const dirOf=e=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.venue+", "+e.addr)}`;
 const player=pid=>{const p=POSTS[pid];return `<div class="player"><iframe src="${embedSrc(p)}" style="height:${p.pf==="tiktok"?560:620}px" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe><a class="open" href="${postUrl(p)}" target="_blank" rel="noopener">open in ${pfName(p)} ↗</a></div>`};
 function openSheet(html){$("#sheet").innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="Close">✕</button>`+html;$("#sheet").scrollTop=0;$("#sheet").classList.add("show");$("#scrim").classList.add("show")}
-function closeSheet(){$("#sheet").classList.remove("show");$("#scrim").classList.remove("show");setTimeout(()=>{if(!$("#sheet").classList.contains("show"))$("#sheet").innerHTML=""},450)}
+function closeSheet(){sheetId=null;$("#sheet").classList.remove("show");$("#scrim").classList.remove("show");setTimeout(()=>{if(!$("#sheet").classList.contains("show"))$("#sheet").innerHTML=""},450)}
 function openRec(id){
   const e=EVENTS[id],dir=e.lat?dirOf(e):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+" Denver CO")}`;
   const src=b=>b.pf==="benable"?`${first(b.who)}'s Benable list${b.list?` “${esc(b.list)}”`:""}`:`${b.pf==="tiktok"?"TikTok":"Instagram"}${b.date?" · "+md(b.date):""}`;
@@ -688,7 +688,7 @@ function invText(){const e=EVENTS[inv.id],w=(whenOpts().find(x=>x[0]===inv.when)
 const fullInvite=()=>`${$("#invTxt").value.trim()}\n${linkOf(EVENTS[inv.id])}`;
 function syncInvite(){const t=$("#invTxt");if(!t)return;t.style.height="auto";t.style.height=t.scrollHeight+"px";$("#invSms").href="sms:?&body="+encodeURIComponent(fullInvite())}
 function openInvite(id){
-  inv.id=id;const e=EVENTS[id],th=thumbE(e),canShare=!!navigator.share&&!HOSTED;
+  sheetId=null;inv.id=id;const e=EVENTS[id],th=thumbE(e),canShare=!!navigator.share&&!HOSTED;
   const row=(opts,cur,attr)=>`<div class="ir">${opts.map(o=>`<button class="ic ${cur===o[0]?"on":""}" ${attr}="${o[0]}">${o[1]}</button>`).join("")}</div>`;
   openSheet(`<div class="ihd"><b>invite a friend</b><span>to ${esc(e.title)}</span></div>
   <div class="phone"><div class="to"><span>To:</span> your favorite person</div>
@@ -702,8 +702,9 @@ function openInvite(id){
   syncInvite();
 }
 document.addEventListener("input",ev=>{if(ev.target.id==="invTxt")syncInvite()});
+let sheetId=null; // the place whose sheet is open, so late-arriving covers can fill it in
 function openEvent(id){
-  const e=EVENTS[id];if(e.rec)return openRec(id);
+  sheetId=id;const e=EVENTS[id];if(e.rec)return openRec(id);
   const dir=dirOf(e);
   let h=`<div class="sh-art${thumbE(e)?" th":""}" style="${artE(e)}">${thumbE(e)?"":`<span class="big">${e.cat}</span>`}<div class="tl">${priceP(e)}${has(e,"kids")?`<span class="pill">with kids</span>`:""}${has(e,"outdoors")?`<span class="pill">outdoors</span>`:""}</div></div>
   <div class="sh-bd"><div class="wn">${whenTxt(e)}</div><h2>${esc(e.title)}</h2>
@@ -771,7 +772,7 @@ function loadCovers(done){
       const c=document.createElement("canvas");c.width=A.w;c.height=A.h;const g=c.getContext("2d");
       for(const [k,n] of byA[a]||[]){g.drawImage(im,(n%A.cols)*A.w,Math.floor(n/A.cols)*A.h,A.w,A.h,0,0,A.w,A.h);
         const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(b)TH[k]=URL.createObjectURL(b)}
-      if(--left===0){if(fired)render(false);fin()}};
+      if(--left===0){if(fired){render(false);if(sheetId!=null&&$("#sheet").classList.contains("show")){const y=$("#sheet").scrollTop;openEvent(sheetId);$("#sheet").scrollTop=y}}fin()}};
     im.onerror=()=>{if(--left===0)fin()};im.src=`thumbs/atlas-${a}.webp`}
 }
 // #p-<place> in the link (from an invite) opens that place
