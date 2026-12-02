@@ -32,7 +32,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* map */
 #map{position:absolute;inset:0;z-index:1;background:var(--water)}
-.ph[data-mode=list] #map,.ph[data-mode=list] .deck,.ph[data-mode=list] .fab{visibility:hidden}
+.ph:not([data-mode=map]) #map,.ph:not([data-mode=map]) .deck,.ph:not([data-mode=map]) .fab{visibility:hidden}
 .ph[data-mode=map] .scr{display:none}
 .leaflet-container{font-family:var(--sans);background:var(--water)}
 .leaflet-control-attribution{background:var(--glass)!important;color:var(--mute)!important;font-size:8.5px!important;border-radius:6px 0 0 0}
@@ -150,6 +150,47 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .dk .sv.iv{right:42px}.dk .wn{padding-right:64px}
 .sv.iv svg{fill:none!important;stroke:currentColor!important}
 .row .acts{display:flex;flex-direction:column;gap:6px;flex:none}
+/* ask: a scripted AI demo. Answers mix creator posts, friend recs and (made-up) friends' saves */
+.ph[data-mode=ask] .days,.ph[data-mode=ask] .chips{display:none}
+.ph[data-mode=ask] .scr{padding-top:96px;padding-bottom:170px}
+@media (min-width:600px) and (min-height:860px){.ph[data-mode=ask] .scr{padding-top:128px}}
+.ask-bar{display:none;position:absolute;left:14px;right:14px;bottom:calc(max(env(safe-area-inset-bottom),14px) + 72px);z-index:24}
+@media (min-width:600px) and (min-height:860px){.ask-bar{bottom:96px}}
+.ph[data-mode=ask] .ask-bar{display:block}
+.ask-bar form{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 16px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ask-bar input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:400 15px var(--sans);padding:8px 0}
+.ask-bar input:focus{outline:none}
+.ask-bar button{width:36px;height:36px;border-radius:50%;background:#0a84ff;color:#fff;font:700 17px/1 var(--sans)}
+.ak-hero{margin:8px 18px 4px}
+.ak-hero h3{margin:0;font:italic 400 40px/1 var(--serif)}
+.ak-hero p{margin:8px 0 0;font-size:13.5px;color:var(--mute);line-height:1.45;max-width:34ch}
+.ak-qs{display:flex;flex-direction:column;gap:8px;margin:16px 18px 0}
+.ak-q{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:left;font-size:14.5px;font-weight:500;box-shadow:0 2px 8px rgba(22,20,28,.05)}
+.ak-q span{font-size:20px}
+.ak-q em{margin-left:auto;font-style:normal;color:var(--mute)}
+.ak-me{display:flex;justify-content:flex-end;margin:18px 14px 10px}
+.ak-me div{max-width:80%;background:#0a84ff;color:#fff;padding:10px 14px;border-radius:20px 20px 6px 20px;font-size:15px;line-height:1.35}
+.ak-ai{display:flex;gap:9px;margin:0 14px 6px;align-items:flex-start}
+.ak-av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--story);display:grid;place-items:center;color:#fff;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ak-tx{font-size:15px;line-height:1.45;padding-top:4px;animation:rise .4s both}
+.ak-tx b{font-weight:600}
+.dots{display:flex;gap:4px;padding:10px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ak-cards{display:flex;flex-direction:column;gap:10px;margin:10px 14px 0 53px}
+.ak-c{display:flex;gap:11px;padding:10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-align:left;animation:rise .45s both;position:relative}
+.ak-c .th{flex:none;width:64px;height:84px;border-radius:14px;position:relative;overflow:hidden}
+.ak-c .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ak-c .sv{flex:none;width:34px;height:34px;align-self:center}.ak-c .sv svg{width:16px;height:16px}
+.ak-c h5{margin:0;font:400 19px/1.05 var(--serif)}
+.ak-c .why{font-size:12.5px;line-height:1.35;color:var(--ink);opacity:.85}
+.ak-c .src{font-size:11px;color:var(--mute)}
+.ak-soc{display:flex;align-items:center;gap:8px;margin:8px 14px 0 53px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,#0a84ff 9%,var(--surface));border:1px solid color-mix(in srgb,#0a84ff 25%,transparent);font-size:12.5px;line-height:1.35;animation:rise .5s both}
+.ak-soc .fc{display:flex;flex:none}.ak-soc .fc i{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;display:grid;place-items:center;font:700 10.5px var(--sans);font-style:normal;color:#fff}.ak-soc .fc i:first-child{margin-left:0}
+.ak-soc .t{flex:1;min-width:0}
+.ak-soc button{flex:none;padding:7px 11px;border-radius:99px;background:#0a84ff;color:#fff;font-size:12px;font-weight:600}
+.ak-guide{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 14px 0 53px;padding:12px;border-radius:99px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);font-size:13px;font-weight:600;width:calc(100% - 67px)}
+.ak-more{margin:22px 18px 0;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ak-demo{margin:18px 18px 0;font-size:11px;color:var(--mute);line-height:1.45}
 /* invite sheet: a little iMessage preview */
 .ihd{padding:2px 18px 12px;display:flex;flex-direction:column;gap:2px}
 .ihd b{font:400 30px/1 var(--serif)}.ihd span{font-size:13px;color:var(--mute)}
@@ -303,7 +344,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button class="tab on" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>map</button>
     <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>list</button>
     <button class="tab" data-tab="saved"><span class="bdg" id="bdg">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>saved</button>
+    <button class="tab" data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9L12 3.5Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z"/></svg>ask</button>
   </nav>
+  <div class="ask-bar" id="askBar"><form id="askForm"><input id="askIn" autocomplete="off" placeholder="ask anything about denver…" aria-label="Ask a question"><button aria-label="Send">↑</button></form></div>
   <div class="scrim" id="scrim"></div>
   <section class="sheet" id="sheet"></section>
   <div class="toast" id="toast"></div>
@@ -681,22 +724,23 @@ function whenOpts(){const d=new Date(),wd=d.getDay(),o=[["tonight","🌙 tonight
 const OPENERS=[["ask","💌 with me"],["in","🙋 who's in?"],["date","🌹 date night"],["girls","👯 girls' night"]];
 const inv={id:null,when:"tonight",op:"ask"};
 const firstLine=t=>{const m=(t||"").match(/^.{20,110}?[.!](\s|$)/);return (m?m[0]:short(t||"",100)).trim()};
-function invText(){const e=EVENTS[inv.id],w=(whenOpts().find(x=>x[0]===inv.when)||[])[2]||"",W=w?" "+w:"",T=e.title;
+function invText(){if(inv.multi){const M=inv.multi;return `A little ${M.title} guide, just for you 💌\n`+M.ids.map((id,k)=>`${k+1}. ${EVENTS[id].title}: ${short(M.why[k].replace(/[“”]/g,""),70)}`).join("\n")}
+  const e=EVENTS[inv.id],w=(whenOpts().find(x=>x[0]===inv.when)||[])[2]||"",W=w?" "+w:"",T=e.title;
   const line={ask:`Want to ${VERB[e.cat]||"go to"} ${T} with me${W}?`,in:`Who's in for ${T}${W}?`,date:`Date night at ${T}${W}?`,girls:`Girls' night at ${T}${W}?`}[inv.op];
   const why=e.rec?`${whoTxt(e)} ${e.by.length>1?"recommend":"recommends"} it ${EMO[e.cat]||"✨"}`:`${firstLine(e.sub)} ${EMO[e.cat]||"✨"}`;
   return `${line}\n${why}`}
-const fullInvite=()=>`${$("#invTxt").value.trim()}\n${linkOf(EVENTS[inv.id])}`;
+const fullInvite=()=>`${$("#invTxt").value.trim()}\n${inv.multi?inv.multi.ids.map(id=>linkOf(EVENTS[id])).join("\n"):linkOf(EVENTS[inv.id])}`;
 function syncInvite(){const t=$("#invTxt");if(!t)return;t.style.height="auto";t.style.height=t.scrollHeight+"px";$("#invSms").href="sms:?&body="+encodeURIComponent(fullInvite())}
 function openInvite(id){
-  sheetId=null;inv.id=id;const e=EVENTS[id],th=thumbE(e),canShare=!!navigator.share&&!HOSTED;
+  sheetId=null;inv.id=id;const M=inv.multi;const e=EVENTS[id],th=thumbE(e),canShare=!!navigator.share&&!HOSTED;
   const row=(opts,cur,attr)=>`<div class="ir">${opts.map(o=>`<button class="ic ${cur===o[0]?"on":""}" ${attr}="${o[0]}">${o[1]}</button>`).join("")}</div>`;
-  openSheet(`<div class="ihd"><b>invite a friend</b><span>to ${esc(e.title)}</span></div>
+  openSheet(`<div class="ihd"><b>${M?"send a mini guide":"invite a friend"}</b><span>${M?`${M.ids.length} picks: ${esc(M.title)}`:`to ${esc(e.title)}`}</span></div>
   <div class="phone"><div class="to"><span>To:</span> your favorite person</div>
     <div class="thread"><div class="bub"><textarea id="invTxt" rows="2" aria-label="Your message">${esc(invText())}</textarea></div>
-    <a class="lcard" href="${linkOf(e)}" target="_blank" rel="noopener"><span class="li" style="${th?`background-image:url(${th})`:art(e.cat)}"></span><span class="lt"><b>${esc(e.title)}</b><i>denver this week · ${esc(whereTxt(e))}</i></span></a>
+    <a class="lcard" href="${linkOf(e)}" target="_blank" rel="noopener"><span class="li" style="${th?`background-image:url(${th})`:art(e.cat)}"></span><span class="lt"><b>${M?`${esc(M.title)} · ${M.ids.length} picks`:esc(e.title)}</b><i>denver this week · ${M?M.ids.map(id=>esc(EVENTS[id].title)).join(", "):esc(whereTxt(e))}</i></span></a>
     <div class="tap">tap the bubble to make it yours</div></div></div>
-  <div class="ik">when</div>${row(whenOpts(),inv.when,"data-iw")}
-  <div class="ik">the vibe</div>${row(OPENERS,inv.op,"data-io")}
+  ${M?"":`<div class="ik">when</div>${row(whenOpts(),inv.when,"data-iw")}
+  <div class="ik">the vibe</div>${row(OPENERS,inv.op,"data-io")}`}
   <div class="inv-acts"><a class="pri" id="invSms" href="#" target="_blank" rel="noopener">${PLANE}send in Messages</a>
     <div class="row2"><button data-icopy>copy invite</button>${canShare?`<button data-ishare>share…</button>`:`<a href="${linkOf(e)}" target="_blank" rel="noopener">preview link</a>`}</div></div><div style="height:22px"></div>`);
   syncInvite();
@@ -725,12 +769,76 @@ function openPost(pid){
   <div class="sh-acts"><a class="pri" href="${postUrl(p)}" target="_blank" rel="noopener">open in ${pfName(p)} ↗</a>${ev?`<button data-open-ev="${ev.id}">${ev.rec?"see the rec":"see the place"}</button>`:p.lat?`<a href="${dirOf({venue:p.venue,addr:p.addr})}" target="_blank" rel="noopener">directions</a>`:""}</div><div style="height:20px"></div>`);
 }
 
+/* ask: three scripted questions. The places, quotes and recommenders are real (creator posts + the dinner sheet);
+   the "friends who saved it" are made up for the demo. Ideas from the Olivia sessions: shared tastes, who else saved it,
+   AI that routes you to a trusted local, and a mini guide you send to one person. */
+const T=t=>EVENTS.find(e=>e.title===t);
+const KM=(e,[la,lo])=>Math.hypot((e.lat-la)*111,(e.lon-lo)*85.4);
+const DEMO_FRIENDS={Sam:"#f97316",Priya:"#8b5cf6",Leo:"#14b8a6",Mia:"#ec4899"};
+const faces=ns=>`<span class="fc">${ns.map(n=>`<i style="background:${DEMO_FRIENDS[n]||"#64748b"}">${n[0]}</i>`).join("")}</span>`;
+const coffeeNear=([la,lo])=>EVENTS.filter(e=>e.rec&&e.lat&&/coffee|cafe|café|espresso|matcha|latte|roaster|bakery/i.test(e.title+" "+e.sub+" "+e.by.map(b=>b.list+" "+b.note).join(" ")))
+  .map(e=>({e,d:KM(e,[la,lo])})).filter(x=>x.d<3).sort((a,b)=>(b.e.by.length*1.2-b.d)-(a.e.by.length*1.2-a.d)).slice(0,3);
+const quote=e=>{const c=(e.by||[]).find(b=>b.cap);return c?`“${short(c.cap.replace(/\s+/g," "),90)}” ${first(c.who)}`:""};
+const ASK=[
+ {q:"What should I do tonight?",ico:"🌙",build(){
+   const a=T("Zoo Lights"),b=T("Denver Christkindlmarket"),c=T("Blossoms of Light");
+   return {say:`It's Wednesday, so here are the three things Denver creators can't stop posting that are open tonight. <b>Zoo Lights is a value night</b>, per creators' posts.`,
+     picks:[[a,"Value night tonight (posts say Nov 29 to Dec 2). Free daytime for kids all month."],[b,"Open nightly through Dec 23. The most-posted place in Denver this week."],[c,"The light walk creators rate best. Timed tickets."]],
+     soc:[{ns:["Sam","Priya"],t:`<b>Sam and Priya saved Zoo Lights.</b> Ask if they want to come tonight?`,btn:"ask them",act:`data-invite="${a.id}" data-preset="tonight,in"`},
+          {ns:["Leo","Mia","Sam"],t:`<b>3 people you follow</b> posted the Christkindlmarket this week.`,btn:"see posts",act:`data-open="${b.id}"`}],
+     guide:"3 things for tonight"}}},
+ {q:"Best coffee near Cherry Creek?",ico:"☕",build(){
+   const xs=coffeeNear([39.7189,-104.9532]),top=xs[0].e;
+   return {say:`From your friends' recs, ranked by how many people vouch for it and how close it is to Cherry Creek North.`,
+     picks:xs.map(x=>[x.e,`${quote(x.e)||x.e.sub}`,`${nrecs(x.e)} · ${x.d.toFixed(1)} km away`]),
+     soc:[{ns:[],people:top.by.map(b=>first(b.who)),t:`<b>${esc(whoTxt(top))}</b> ${top.by.length>1?"all recommend":"recommends"} ${esc(top.title)}. Not sure what to order?`,btn:`ask ${esc(first(top.by[0].who))}`,act:`data-askp="${esc(first(top.by[0].who))}"`},
+          {ns:[],people:["Ashley"],t:`<b>Coffee twin:</b> Ashley has a whole list, “chic coffee in denver”, 14 spots.`,btn:"see her picks",act:`data-who-open="Ashley Poczekaj"`}],
+     guide:"coffee near Cherry Creek"}}},
+ {q:"A cozy date night this weekend?",ico:"🌹",build(){
+   const a=T("Larimer Lights"),b=T("Lady Jane"),c=T("The Cruise Room Bar");
+   return {say:`A walk and a drink: start under the lights on Larimer Square, then one of two bars your friends swear by.`,
+     picks:[[a,"Lights over Denver's oldest block, through Dec 31 (posts)."],[b,quote(b)||b.sub],[c,quote(c)||c.sub]],
+     soc:[{ns:["Leo"],t:`<b>Leo saved Larimer Lights</b> for Saturday too. Make it a double date?`,btn:"invite Leo",act:`data-invite="${a.id}" data-preset="saturday,date"`},
+          {ns:[],people:["Ashley"],t:`<b>Want a second opinion?</b> Ashley has 16 picks on “cocktail bars & date night”.`,btn:"ask Ashley",act:`data-askp="Ashley"`}],
+     guide:"date night this weekend"}}},
+];
+const askState={thread:[]};
+function askCard(e,why,src){const th=thumbE(e);return `<button class="ak-c" data-open="${e.id}"><span class="th" style="${artE(e)}">${th?"":`<b style="position:absolute;left:7px;bottom:5px;font:italic 400 13px var(--serif);color:#fff">${e.cat}</b>`}</span>
+  <span class="bd"><h5>${esc(e.title)}</h5><span class="why">${esc(why)}</span><span class="src">${src?esc(src):e.rec?`${nrecs(e)} · ${esc(whereTxt(e))}`:`${nposts(e)} · ${esc(whereTxt(e))}`}</span></span>${ivB(e.id)}</button>`}
+function renderAsk(){
+  $("#count").textContent="ask denver";
+  let h=`<div class="ak-hero"><h3>ask denver</h3><p>An AI that knows what Denver creators are posting and what your friends love. Tap a question to try it.</p></div>`;
+  askState.thread.forEach((t,ti)=>{const A=ASK[t.i];h+=`<div class="ak-me"><div>${esc(A.q)}</div></div>`;
+    if(!t.done){h+=`<div class="ak-ai"><span class="ak-av">✦</span><span class="dots"><i></i><i></i><i></i></span></div>`;return}
+    const R=A.build();
+    h+=`<div class="ak-ai"><span class="ak-av">✦</span><div class="ak-tx">${R.say}</div></div><div class="ak-cards">${R.picks.map(p=>askCard(p[0],p[1],p[2])).join("")}</div>`;
+    R.soc.forEach((x,k)=>{const ppl=x.people?x.people.slice(0,3).map(n=>`<i style="background:${["#0ea5e9","#f59e0b","#10b981"][n.length%3]}">${esc(n[0])}</i>`).join(""):"";
+      h+=`<div class="ak-soc" style="animation-delay:${.15+k*.12}s">${x.ns.length?faces(x.ns):`<span class="fc">${ppl}</span>`}<span class="t">${x.t}</span><button ${x.act}>${x.btn}</button></div>`});
+    h+=`<button class="ak-guide" data-guide="${t.i}">💌 send these as a mini guide</button>`;
+  });
+  const left=ASK.map((a,i)=>i).filter(i=>!askState.thread.some(t=>t.i===i));
+  if(left.length)h+=`${askState.thread.length?`<div class="ak-more">ask another</div>`:""}<div class="ak-qs">${left.map(i=>`<button class="ak-q" data-ask="${i}"><span>${ASK[i].ico}</span>${esc(ASK[i].q)}<em>↑</em></button>`).join("")}</div>`;
+  h+=`<p class="ak-demo">Demo: answers are scripted. Places, quotes and recommenders are real; Sam, Priya, Leo and Mia are made-up friends.</p>`;
+  $("#scr").innerHTML=h;
+}
+function ask(i){
+  if(askState.thread.some(t=>t.i===i))return;
+  const t={i,done:false};askState.thread.push(t);renderAsk();
+  const sc=$("#scr");requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:"smooth"}));
+  setTimeout(()=>{t.done=true;const y=sc.scrollTop;renderAsk();sc.scrollTop=y;const me=sc.querySelectorAll(".ak-me");me[me.length-1].scrollIntoView({behavior:"smooth",block:"start"})},1100);
+}
+$("#askForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("#askIn").value.toLowerCase();$("#askIn").value="";
+  const i=/coffee|cafe|matcha|latte/.test(v)?1:/date|romantic|cozy|weekend/.test(v)?2:/tonight|now|today|do\b/.test(v)?0:-1;
+  if(i>=0){askState.thread=askState.thread.filter(t=>t.i!==i);ask(i)}else toast("in this demo, try one of the three questions")});
+// mini guide: the answer's picks, packaged for one person (Olivia's idea), in the same iMessage composer
+function openGuide(i){const R=ASK[i].build();inv.multi={title:R.guide,ids:R.picks.map(p=>p[0].id),why:R.picks.map(p=>p[1].replace(/”\s+\S+$/,"”"))};openInvite(R.picks[0][0].id)}
+
 /* render + events */
 function render(fit){
   renderHeader();
   const c=state.saved.size;$("#bdg").textContent=c;$("#bdg").classList.toggle("show",c>0);
   if(state.mode==="map"){renderDeck();renderMap(fit);if(state.active!=null)requestAnimationFrame(()=>scrollDeckTo(state.active,false))}
-  else if(state.mode==="saved")renderSaved(); else renderList();
+  else if(state.mode==="saved")renderSaved(); else if(state.mode==="ask")renderAsk(); else renderList();
 }
 function setTheme(t){state.theme=t;$("#app").dataset.theme=t;store("dtw-theme",t);setBase();render(false)}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1600)}
@@ -739,8 +847,12 @@ document.addEventListener("click",ev=>{
   if(sv){ev.stopPropagation();const id=+sv.dataset.save;state.saved.has(id)?state.saved.delete(id):(state.saved.add(id),toast("saved ♥"));persist();
     document.querySelectorAll(`[data-save="${id}"]`).forEach(x=>x.classList.toggle("on",state.saved.has(id)));const c=state.saved.size;$("#bdg").textContent=c;$("#bdg").classList.toggle("show",c>0);return}
   const iv=ev.target.closest("[data-invite]");
-  if(iv){ev.stopPropagation();inv.when=inv.when||"tonight";return openInvite(+iv.dataset.invite)}
+  if(iv){ev.stopPropagation();inv.multi=null;if(iv.dataset.preset){const [w,o]=iv.dataset.preset.split(",");inv.when=w;inv.op=o}return openInvite(+iv.dataset.invite)}
   const t=ev.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.ask!==undefined)return ask(+d.ask);
+  if(d.guide!==undefined)return openGuide(+d.guide);
+  if(d.askp)return toast(`question sent to ${d.askp} (demo)`);
+  if(d.whoOpen){state.layer="recs";state.who=d.whoOpen;state.cat=null;state.f.clear();document.querySelector('[data-tab=map]').click();return}
   if(d.iw){inv.when=d.iw;return openInvite(inv.id)}
   if(d.io){inv.op=d.io;return openInvite(inv.id)}
   if(d.icopy!==undefined){const v=fullInvite();const sel=()=>{$("#invTxt").select();toast("selected, copy it")};try{navigator.clipboard.writeText(v).then(()=>toast("invite copied"),sel)}catch(_){sel()}return}
@@ -757,7 +869,7 @@ document.addEventListener("click",ev=>{
   else if(d.openEv!==undefined)openEvent(+d.openEv);
   else if(d.open!==undefined){const id=+d.open;if(state.mode==="map"&&state.active!==id)select(id,true,true);else openEvent(id)}
   else if(d.send!==undefined){const e=EVENTS[+d.send],u=e.link||(e.lat?dirOf(e):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+" Denver CO")}`);const copy=()=>{try{navigator.clipboard.writeText(u).then(()=>toast("link copied"),()=>toast(u))}catch(_){toast(u)}};if(navigator.share&&!HOSTED)navigator.share({title:e.title,url:u}).catch(copy);else copy()}
-  else if(d.tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));state.mode=d.tab;$("#app").dataset.mode=d.tab==="map"?"map":"list";
+  else if(d.tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));state.mode=d.tab;$("#app").dataset.mode=d.tab==="map"?"map":d.tab==="ask"?"ask":"list";
     render(false);if(d.tab==="map"&&map)setTimeout(()=>map.invalidateSize(),50)}
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeSheet();if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-save]")){ev.preventDefault();ev.target.click()}});
