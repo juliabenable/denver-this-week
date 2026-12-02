@@ -1,0 +1,11 @@
+# Only the built page and its images are published (GitHub Pages). Sources, raw inputs and build scripts stay local.
+*
+!.gitignore
+!.nojekyll
+!robots.txt
+!index.html
+!thumbs/
+!thumbs/atlas-*.webp
+!basemap/
+!basemap/tiles/
+!basemap/tiles/*.webp
