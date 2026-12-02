@@ -147,50 +147,54 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .dk .ft{margin-top:auto;display:flex;gap:5px;align-items:center;min-width:0}
 .dk .ft .pill{padding:3px 8px;font-size:10.5px}
 .dk .sv{position:absolute;right:8px;top:8px;width:30px;height:30px}
-.dk .sv.iv{right:42px}.dk .wn{padding-right:64px}
+.dk .sv.iv{right:42px}.dk .wn{padding-right:64px}.dk h4{margin-right:52px}
 .sv.iv svg{fill:none!important;stroke:currentColor!important}
 .row .acts{display:flex;flex-direction:column;gap:6px;flex:none}
-/* ask: a scripted AI demo. Answers mix creator posts, friend recs and (made-up) friends' saves */
+/* ask: a scripted chat with a friend who knows Denver. Places, quotes and recommenders are real;
+   the friends who "saved" things are made up for the demo. */
 .ph[data-mode=ask] .days,.ph[data-mode=ask] .chips{display:none}
-.ph[data-mode=ask] .scr{padding-top:96px;padding-bottom:170px}
-@media (min-width:600px) and (min-height:860px){.ph[data-mode=ask] .scr{padding-top:128px}}
+.ph[data-mode=ask] .scr{padding-top:92px;padding-bottom:172px}
+@media (min-width:600px) and (min-height:860px){.ph[data-mode=ask] .scr{padding-top:124px}}
 .ask-bar{display:none;position:absolute;left:14px;right:14px;bottom:calc(max(env(safe-area-inset-bottom),14px) + 72px);z-index:24}
 @media (min-width:600px) and (min-height:860px){.ask-bar{bottom:96px}}
 .ph[data-mode=ask] .ask-bar{display:block}
-.ask-bar form{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 16px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ask-bar form{display:flex;gap:8px;align-items:center;padding:5px 5px 5px 16px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 .ask-bar input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:400 15px var(--sans);padding:8px 0}
 .ask-bar input:focus{outline:none}
-.ask-bar button{width:36px;height:36px;border-radius:50%;background:#0a84ff;color:#fff;font:700 17px/1 var(--sans)}
-.ak-hero{margin:8px 18px 4px}
-.ak-hero h3{margin:0;font:italic 400 40px/1 var(--serif)}
-.ak-hero p{margin:8px 0 0;font-size:13.5px;color:var(--mute);line-height:1.45;max-width:34ch}
-.ak-qs{display:flex;flex-direction:column;gap:8px;margin:16px 18px 0}
-.ak-q{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:left;font-size:14.5px;font-weight:500;box-shadow:0 2px 8px rgba(22,20,28,.05)}
-.ak-q span{font-size:20px}
-.ak-q em{margin-left:auto;font-style:normal;color:var(--mute)}
-.ak-me{display:flex;justify-content:flex-end;margin:18px 14px 10px}
-.ak-me div{max-width:80%;background:#0a84ff;color:#fff;padding:10px 14px;border-radius:20px 20px 6px 20px;font-size:15px;line-height:1.35}
-.ak-ai{display:flex;gap:9px;margin:0 14px 6px;align-items:flex-start}
-.ak-av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--story);display:grid;place-items:center;color:#fff;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.ak-tx{font-size:15px;line-height:1.45;padding-top:4px;animation:rise .4s both}
-.ak-tx b{font-weight:600}
-.dots{display:flex;gap:4px;padding:10px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.ak-cards{display:flex;flex-direction:column;gap:10px;margin:10px 14px 0 53px}
-.ak-c{display:flex;gap:11px;padding:10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-align:left;animation:rise .45s both;position:relative}
-.ak-c .th{flex:none;width:64px;height:84px;border-radius:14px;position:relative;overflow:hidden}
-.ak-c .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.ak-c .sv{flex:none;width:34px;height:34px;align-self:center}.ak-c .sv svg{width:16px;height:16px}
-.ak-c h5{margin:0;font:400 19px/1.05 var(--serif)}
-.ak-c .why{font-size:12.5px;line-height:1.35;color:var(--ink);opacity:.85}
-.ak-c .src{font-size:11px;color:var(--mute)}
-.ak-soc{display:flex;align-items:center;gap:8px;margin:8px 14px 0 53px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,#0a84ff 9%,var(--surface));border:1px solid color-mix(in srgb,#0a84ff 25%,transparent);font-size:12.5px;line-height:1.35;animation:rise .5s both}
-.ak-soc .fc{display:flex;flex:none}.ak-soc .fc i{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;display:grid;place-items:center;font:700 10.5px var(--sans);font-style:normal;color:#fff}.ak-soc .fc i:first-child{margin-left:0}
-.ak-soc .t{flex:1;min-width:0}
-.ak-soc button{flex:none;padding:7px 11px;border-radius:99px;background:#0a84ff;color:#fff;font-size:12px;font-weight:600}
-.ak-guide{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 14px 0 53px;padding:12px;border-radius:99px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);font-size:13px;font-weight:600;width:calc(100% - 67px)}
-.ak-more{margin:22px 18px 0;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.ak-demo{margin:18px 18px 0;font-size:11px;color:var(--mute);line-height:1.45}
+.ask-bar button{width:34px;height:34px;border-radius:50%;background:#0a84ff;color:#fff;font:700 16px/1 var(--sans)}
+.cv{display:flex;flex-direction:column;gap:3px;padding:0 12px}
+.cv .stamp{align-self:center;font-size:11px;color:var(--mute);margin:4px 0 8px}
+.cv .who{font-size:11px;color:var(--mute);margin:10px 0 2px 40px}
+.m{display:flex;align-items:flex-end;gap:8px;max-width:100%}
+.m.me{justify-content:flex-end;margin-top:10px}
+.m .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--story);display:grid;place-items:center;color:#fff;font-size:13px;visibility:hidden}
+.m.last .av{visibility:visible}
+.bb2{max-width:76%;padding:9px 13px;border-radius:20px;font-size:15.5px;line-height:1.32;background:#e9e9eb;color:#111;border-bottom-left-radius:6px}
+.ph[data-theme=night] .bb2{background:#2c2a3a;color:#fff}
+.m.me .bb2{background:#0a84ff;color:#fff;border-radius:20px;border-bottom-right-radius:6px}
+.m.new .bb2,.m.new .crs,.pills.new{animation:popin .32s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(8px) scale(.94)}}
+.typing{display:flex;gap:4px;padding:13px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:#9a9aa0;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.crs{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 6px 38px;margin:2px -12px 0;scrollbar-width:none}.crs::-webkit-scrollbar{display:none}
+.pc{flex:none;width:136px;height:184px;border-radius:20px;position:relative;overflow:hidden;color:#fff;text-align:left;background:#333 center/cover;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.pc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82))}
+.pc .ptag{position:absolute;white-space:nowrap;left:8px;top:8px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.92);color:#111;font-size:10.5px;font-weight:600}
+.pc .tx{position:absolute;left:10px;right:10px;bottom:9px}
+.pc b{display:block;font:400 18px/1.02 var(--serif)}
+.pc i{display:block;font-style:normal;font-size:11px;opacity:.85;margin-top:3px}
+.pc .fc2{position:absolute;right:8px;top:8px}
+.fc2{display:flex}.fc2 i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:grid;place-items:center;font:700 9.5px var(--sans);font-style:normal;color:#fff}.fc2 i:first-child{margin-left:0}
+.bb2 .fc2{display:inline-flex;vertical-align:-6px;margin-right:3px}.bb2 .fc2 i{border-color:#e9e9eb}
+.ph[data-theme=night] .bb2 .fc2 i{border-color:#2c2a3a}
+.pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0 2px 38px}
+.pill2{padding:8px 13px;border-radius:99px;border:1.5px solid #0a84ff;color:#0a84ff;font-size:13.5px;font-weight:600;background:var(--surface)}
+.pill2:active{background:#0a84ff;color:#fff}
+.cv .fine{align-self:center;font-size:10.5px;color:var(--mute);margin-top:14px;text-align:center}
+/* saved: friends who saved the same place */
+.fsv{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:11.5px;color:var(--mute)}.fsv>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsv .fc2 i{width:20px;height:20px;font-size:9px;border-color:var(--surface)}
+.fsv button{margin-left:auto;padding:4px 9px;border-radius:99px;background:#0a84ff;color:#fff;font-size:11px;font-weight:600}
 /* invite sheet: a little iMessage preview */
 .ihd{padding:2px 18px 12px;display:flex;flex-direction:column;gap:2px}
 .ihd b{font:400 30px/1 var(--serif)}.ihd span{font-size:13px;color:var(--mute)}
@@ -346,7 +350,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button class="tab" data-tab="saved"><span class="bdg" id="bdg">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>saved</button>
     <button class="tab" data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9L12 3.5Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z"/></svg>ask</button>
   </nav>
-  <div class="ask-bar" id="askBar"><form id="askForm"><input id="askIn" autocomplete="off" placeholder="ask anything about denver…" aria-label="Ask a question"><button aria-label="Send">↑</button></form></div>
+  <div class="ask-bar" id="askBar"><form id="askForm"><input id="askIn" autocomplete="off" placeholder="message denver…" aria-label="Ask a question"><button aria-label="Send">↑</button></form></div>
   <div class="scrim" id="scrim"></div>
   <section class="sheet" id="sheet"></section>
   <div class="toast" id="toast"></div>
@@ -618,7 +622,11 @@ function flyTo(e){
   const cap=zCap(L.latLng(e.lat,e.lon)),z=Math.min(Math.max(map.getZoom(),cap<ZMAX?13.5:14),cap),off=(250-215)/2;
   if(map.getMaxZoom()<z)map.setMaxZoom(z);
   const p=map.project([e.lat,e.lon],z).add([0,off]);
-  map.flyTo(map.unproject(p,z),z,{duration:.6});
+  const to=map.unproject(p,z),c=map.getCenter(),pc=map.latLngToContainerPoint(to),sz=map.getSize();
+  // a neighbor on screen (or close to it) at the same zoom: glide over instead of the fly-out-and-back arc
+  const near=Math.abs(z-map.getZoom())<.3&&pc.x>-sz.x*1.2&&pc.x<sz.x*2.2&&pc.y>-sz.y*1.2&&pc.y<sz.y*2.2;
+  if(near)map.panTo(to,{animate:true,duration:.85,easeLinearity:.12,noMoveStart:true});
+  else map.flyTo(to,z,{duration:1.05,easeLinearity:.2});
 }
 
 /* deck */
@@ -658,7 +666,7 @@ function hero(e,i){return `<button class="card" data-open="${e.id}" style="${art
   <div class="glass"><div class="wn">${whenTxt(e)}</div><h4>${esc(e.title.toLowerCase())}</h4><div class="wh">${esc(whereTxt(e))}</div>
   <div class="ln">${vb(e)}<span style="opacity:.8">${esc(e.sub)}</span></div></div></button>`}
 function row(e,i){return `<button class="row" data-open="${e.id}" style="animation-delay:${i*40}ms"><div class="th" style="${artE(e)}">${thumbE(e)?`<i class="vp">▶</i>`:`<b>${e.cat}</b>`}</div>
-  <div class="bd"><div class="wn">${whenTxt(e)}</div><h5>${esc(e.title.toLowerCase())}</h5><div class="wh">${esc(whereTxt(e))}</div><div class="mt">${priceP(e)}${e.rec?"":vb(e)}${crP(e)}</div></div><div class="acts">${svB(e.id)}${ivB(e.id)}</div></button>`}
+  <div class="bd"><div class="wn">${whenTxt(e)}</div><h5>${esc(e.title.toLowerCase())}</h5><div class="wh">${esc(whereTxt(e))}</div><div class="mt">${priceP(e)}${e.rec||state.mode==="saved"?"":vb(e)}${crP(e)}</div>${state.mode==="saved"&&friendsSaved(e).length?`<div class="fsv">${faceRow(friendsSaved(e))}<span>${esc(andList(friendsSaved(e)))} saved this too</span><span role="button" tabindex="0" data-invite="${e.id}" data-preset="weekend,in" style="margin-left:auto;flex:none;white-space:nowrap;padding:4px 10px;border-radius:99px;background:#0a84ff;color:#fff;font-size:11px;font-weight:600">ask ${friendsSaved(e).length>1?"them":esc(friendsSaved(e)[0])}</span></div>`:""}</div><div class="acts">${svB(e.id)}${ivB(e.id)}</div></button>`}
 function renderList(){
   const list=visible();
   $("#count").textContent=`${list.length} picks`;
@@ -690,7 +698,12 @@ function renderList(){
 function renderSaved(){
   const list=EVENTS.filter(e=>state.saved.has(e.id));
   $("#count").textContent=`${list.length} saved`;
-  $("#scr").innerHTML=`<div class="sec"><h3>saved</h3><em>your denver list</em></div>`+(list.length?list.map(row).join(""):`<div class="empty"><b>nothing saved</b>tap ♥ on any place</div>`);
+  let h=`<div class="sec"><h3>saved</h3><em>your denver list</em></div>`+(list.length?list.map(row).join(""):`<div class="empty"><b>nothing saved</b>tap ♥ on any place</div>`);
+  // places your friends saved that you haven't (demo friends)
+  const fr=EVENTS.filter(e=>!e.rec&&!state.saved.has(e.id)&&friendsSaved(e).length).slice(0,10);
+  if(fr.length)h+=`<div class="sec" style="margin-top:28px"><h3>friends are saving</h3><em>tap ♥ to plan it together</em></div>`+fr.map(row).join("");
+  h+=`<p class="note2">Demo: Sam, Priya, Leo and Mia are made-up friends.</p>`;
+  $("#scr").innerHTML=h;
 }
 
 /* sheet */
@@ -769,69 +782,80 @@ function openPost(pid){
   <div class="sh-acts"><a class="pri" href="${postUrl(p)}" target="_blank" rel="noopener">open in ${pfName(p)} ↗</a>${ev?`<button data-open-ev="${ev.id}">${ev.rec?"see the rec":"see the place"}</button>`:p.lat?`<a href="${dirOf({venue:p.venue,addr:p.addr})}" target="_blank" rel="noopener">directions</a>`:""}</div><div style="height:20px"></div>`);
 }
 
-/* ask: three scripted questions. The places, quotes and recommenders are real (creator posts + the dinner sheet);
-   the "friends who saved it" are made up for the demo. Ideas from the Olivia sessions: shared tastes, who else saved it,
-   AI that routes you to a trusted local, and a mini guide you send to one person. */
+/* ask: a chat with a friend who knows Denver. Three scripted threads; each step types, then pops in.
+   Places, quotes and recommenders are real (creator posts + the dinner sheet). Sam, Priya, Leo and Mia are made-up
+   friends for the demo. Ideas from the Olivia sessions: who else saved it, shared tastes, ask a trusted local
+   (Tony, Nov 23: AI routes you to a person, not a chat room), and a mini guide you send to one person. */
 const T=t=>EVENTS.find(e=>e.title===t);
 const KM=(e,[la,lo])=>Math.hypot((e.lat-la)*111,(e.lon-lo)*85.4);
-const DEMO_FRIENDS={Sam:"#f97316",Priya:"#8b5cf6",Leo:"#14b8a6",Mia:"#ec4899"};
-const faces=ns=>`<span class="fc">${ns.map(n=>`<i style="background:${DEMO_FRIENDS[n]||"#64748b"}">${n[0]}</i>`).join("")}</span>`;
+const FRIENDS={Sam:"#f97316",Priya:"#8b5cf6",Leo:"#14b8a6",Mia:"#ec4899"};
+const faceRow=ns=>`<span class="fc2">${ns.map(n=>`<i style="background:${FRIENDS[n]||"#64748b"}">${n[0]}</i>`).join("")}</span>`;
+const andList=ns=>ns.length<2?ns.join(""):ns.slice(0,-1).join(", ")+" and "+ns[ns.length-1];
+// which demo friends saved a place: fixed for the places the chat talks about, otherwise a stable pick from the name
+const FIXED_SAVES={"Zoo Lights":["Sam","Priya"],"Larimer Lights":["Leo"],"Denver Christkindlmarket":["Mia","Sam","Leo"],"Blossoms of Light":["Priya"]};
+function friendsSaved(e){if(FIXED_SAVES[e.title])return FIXED_SAVES[e.title];
+  let h=0;for(const c of e.slug)h=(h*31+c.charCodeAt(0))>>>0;const n=Object.keys(FRIENDS);
+  return h%3===0?[]:n.filter((_,k)=>(h>>k)&1).slice(0,h%2?1:2)}
 const coffeeNear=([la,lo])=>EVENTS.filter(e=>e.rec&&e.lat&&/coffee|cafe|café|espresso|matcha|latte|roaster|bakery/i.test(e.title+" "+e.sub+" "+e.by.map(b=>b.list+" "+b.note).join(" ")))
   .map(e=>({e,d:KM(e,[la,lo])})).filter(x=>x.d<3).sort((a,b)=>(b.e.by.length*1.2-b.d)-(a.e.by.length*1.2-a.d)).slice(0,3);
-const quote=e=>{const c=(e.by||[]).find(b=>b.cap);return c?`“${short(c.cap.replace(/\s+/g," "),90)}” ${first(c.who)}`:""};
-const ASK=[
- {q:"What should I do tonight?",ico:"🌙",build(){
-   const a=T("Zoo Lights"),b=T("Denver Christkindlmarket"),c=T("Blossoms of Light");
-   return {say:`It's Wednesday, so here are the three things Denver creators can't stop posting that are open tonight. <b>Zoo Lights is a value night</b>, per creators' posts.`,
-     picks:[[a,"Value night tonight (posts say Nov 29 to Dec 2). Free daytime for kids all month."],[b,"Open nightly through Dec 23. The most-posted place in Denver this week."],[c,"The light walk creators rate best. Timed tickets."]],
-     soc:[{ns:["Sam","Priya"],t:`<b>Sam and Priya saved Zoo Lights.</b> Ask if they want to come tonight?`,btn:"ask them",act:`data-invite="${a.id}" data-preset="tonight,in"`},
-          {ns:["Leo","Mia","Sam"],t:`<b>3 people you follow</b> posted the Christkindlmarket this week.`,btn:"see posts",act:`data-open="${b.id}"`}],
-     guide:"3 things for tonight"}}},
- {q:"Best coffee near Cherry Creek?",ico:"☕",build(){
-   const xs=coffeeNear([39.7189,-104.9532]),top=xs[0].e;
-   return {say:`From your friends' recs, ranked by how many people vouch for it and how close it is to Cherry Creek North.`,
-     picks:xs.map(x=>[x.e,`${quote(x.e)||x.e.sub}`,`${nrecs(x.e)} · ${x.d.toFixed(1)} km away`]),
-     soc:[{ns:[],people:top.by.map(b=>first(b.who)),t:`<b>${esc(whoTxt(top))}</b> ${top.by.length>1?"all recommend":"recommends"} ${esc(top.title)}. Not sure what to order?`,btn:`ask ${esc(first(top.by[0].who))}`,act:`data-askp="${esc(first(top.by[0].who))}"`},
-          {ns:[],people:["Ashley"],t:`<b>Coffee twin:</b> Ashley has a whole list, “chic coffee in denver”, 14 spots.`,btn:"see her picks",act:`data-who-open="Ashley Poczekaj"`}],
-     guide:"coffee near Cherry Creek"}}},
- {q:"A cozy date night this weekend?",ico:"🌹",build(){
-   const a=T("Larimer Lights"),b=T("Lady Jane"),c=T("The Cruise Room Bar");
-   return {say:`A walk and a drink: start under the lights on Larimer Square, then one of two bars your friends swear by.`,
-     picks:[[a,"Lights over Denver's oldest block, through Dec 31 (posts)."],[b,quote(b)||b.sub],[c,quote(c)||c.sub]],
-     soc:[{ns:["Leo"],t:`<b>Leo saved Larimer Lights</b> for Saturday too. Make it a double date?`,btn:"invite Leo",act:`data-invite="${a.id}" data-preset="saturday,date"`},
-          {ns:[],people:["Ashley"],t:`<b>Want a second opinion?</b> Ashley has 16 picks on “cocktail bars & date night”.`,btn:"ask Ashley",act:`data-askp="Ashley"`}],
-     guide:"date night this weekend"}}},
-];
-const askState={thread:[]};
-function askCard(e,why,src){const th=thumbE(e);return `<button class="ak-c" data-open="${e.id}"><span class="th" style="${artE(e)}">${th?"":`<b style="position:absolute;left:7px;bottom:5px;font:italic 400 13px var(--serif);color:#fff">${e.cat}</b>`}</span>
-  <span class="bd"><h5>${esc(e.title)}</h5><span class="why">${esc(why)}</span><span class="src">${src?esc(src):e.rec?`${nrecs(e)} · ${esc(whereTxt(e))}`:`${nposts(e)} · ${esc(whereTxt(e))}`}</span></span>${ivB(e.id)}</button>`}
-function renderAsk(){
-  $("#count").textContent="ask denver";
-  let h=`<div class="ak-hero"><h3>ask denver</h3><p>An AI that knows what Denver creators are posting and what your friends love. Tap a question to try it.</p></div>`;
-  askState.thread.forEach((t,ti)=>{const A=ASK[t.i];h+=`<div class="ak-me"><div>${esc(A.q)}</div></div>`;
-    if(!t.done){h+=`<div class="ak-ai"><span class="ak-av">✦</span><span class="dots"><i></i><i></i><i></i></span></div>`;return}
-    const R=A.build();
-    h+=`<div class="ak-ai"><span class="ak-av">✦</span><div class="ak-tx">${R.say}</div></div><div class="ak-cards">${R.picks.map(p=>askCard(p[0],p[1],p[2])).join("")}</div>`;
-    R.soc.forEach((x,k)=>{const ppl=x.people?x.people.slice(0,3).map(n=>`<i style="background:${["#0ea5e9","#f59e0b","#10b981"][n.length%3]}">${esc(n[0])}</i>`).join(""):"";
-      h+=`<div class="ak-soc" style="animation-delay:${.15+k*.12}s">${x.ns.length?faces(x.ns):`<span class="fc">${ppl}</span>`}<span class="t">${x.t}</span><button ${x.act}>${x.btn}</button></div>`});
-    h+=`<button class="ak-guide" data-guide="${t.i}">💌 send these as a mini guide</button>`;
+const pc=(e,tag,line,fs)=>{const th=thumbE(e);return `<button class="pc" data-open="${e.id}" style="${th?`background-image:url(${th})`:art(e.cat)}"><span class="ptag">${tag}</span>${fs&&fs.length?`<span style="position:absolute;right:8px;top:8px">${faceRow(fs)}</span>`:""}<span class="tx"><b>${esc(e.title)}</b><i>${esc(line)}</i></span></button>`};
+// a step: {ai:"text"} | {me:"text"} | {cards:[html]} | {pills:[[label,action]]}
+const chat={log:[],busy:false,started:false,last:null};
+const PILL_ACT={};
+let pillN=0;
+const pill=(label,fn)=>{const k="p"+(pillN++);PILL_ACT[k]={label,fn};return k};
+function say(steps){chat.busy=true;const run=()=>{if(!steps.length){chat.busy=false;drawChat();return}
+  const st=steps.shift();
+  if(st.ai||st.cards){chat.typing=true;drawChat(true);setTimeout(()=>{chat.typing=false;chat.log.push({...st,t:Date.now()});drawChat(true);setTimeout(run,260)},st.cards?650:Math.min(1100,380+st.ai.length*11))}
+  else{chat.log.push({...st,t:Date.now()});drawChat(true);setTimeout(run,250)}};run()}
+function drawChat(scroll){
+  if(state.mode!=="ask")return;
+  const L=chat.log,now=Date.now();let h=`<div class="cv"><div class="stamp">today ${new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase()}</div>`;
+  L.forEach((st,i)=>{const nx=L[i+1],nw=now-st.t<500?" new":"";
+    if(st.me)h+=`<div class="m me${nw}"><div class="bb2">${esc(st.me)}</div></div>`;
+    else if(st.ai){const first=!L[i-1]||!(L[i-1].ai||L[i-1].cards),last=!(nx&&(nx.ai||nx.cards))&&!chat.typing||(!nx&&!chat.typing);
+      if(first)h+=`<div class="who">denver ✦</div>`;
+      h+=`<div class="m${last&&!(nx&&nx.cards)?" last":""}${nw}"><span class="av">✦</span><div class="bb2">${st.ai}</div></div>`}
+    else if(st.cards)h+=`<div class="crs${nw}">${st.cards.join("")}</div>`;
+    else if(st.pills&&i===L.length-1&&!chat.busy)h+=`<div class="pills${nw}">${st.pills.map(k=>`<button class="pill2" data-pill="${k}">${PILL_ACT[k].label}</button>`).join("")}</div>`;
   });
-  const left=ASK.map((a,i)=>i).filter(i=>!askState.thread.some(t=>t.i===i));
-  if(left.length)h+=`${askState.thread.length?`<div class="ak-more">ask another</div>`:""}<div class="ak-qs">${left.map(i=>`<button class="ak-q" data-ask="${i}"><span>${ASK[i].ico}</span>${esc(ASK[i].q)}<em>↑</em></button>`).join("")}</div>`;
-  h+=`<p class="ak-demo">Demo: answers are scripted. Places, quotes and recommenders are real; Sam, Priya, Leo and Mia are made-up friends.</p>`;
-  $("#scr").innerHTML=h;
+  if(chat.typing)h+=`<div class="m last new"><span class="av">✦</span><div class="bb2" style="padding:0"><span class="typing"><i></i><i></i><i></i></span></div></div>`;
+  h+=`<p class="fine">demo · Sam, Priya, Leo and Mia are made-up friends</p></div>`;
+  const sc=$("#scr");sc.innerHTML=h;if(scroll)requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:"smooth"}));
 }
-function ask(i){
-  if(askState.thread.some(t=>t.i===i))return;
-  const t={i,done:false};askState.thread.push(t);renderAsk();
-  const sc=$("#scr");requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:"smooth"}));
-  setTimeout(()=>{t.done=true;const y=sc.scrollTop;renderAsk();sc.scrollTop=y;const me=sc.querySelectorAll(".ak-me");me[me.length-1].scrollIntoView({behavior:"smooth",block:"start"})},1100);
+const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffee near Cherry Creek",()=>Q(1)),pill("🌹 date night this weekend",()=>Q(2))]});
+function renderAsk(){$("#count").textContent="ask denver";
+  if(!chat.started){chat.started=true;say([{ai:`hey! 👋`},{ai:`I know what Denver creators are posting and what your friends love. what are you up for?`},MENU()])}else drawChat()}
+const done=new Set();
+function after(i){const left=[0,1,2].filter(k=>!done.has(k));
+  return {pills:[pill("💌 send it as a mini guide",()=>openGuide(i)),...left.map(k=>[pill("🌙 tonight?",()=>Q(0)),pill("☕ coffee?",()=>Q(1)),pill("🌹 date night?",()=>Q(2))][k])]}}
+function Q(i,u){done.add(i);
+  if(i===0){const a=T("Zoo Lights"),b=T("Denver Christkindlmarket"),c=T("Blossoms of Light");chat.lastPicks={i,title:"tonight",picks:[[a,"value night tonight, per creators"],[b,"open nightly til Dec 23"],[c,"the light walk creators rate best"]]};
+    say([{me:u||"what should I do tonight?"},{ai:`ooh ok, it's a Wednesday 🌙`},{ai:`creators are all over these three right now:`},
+      {cards:[pc(a,"✨ value night","15 posts this week",["Sam","Priya"]),pc(b,"🥨 til Dec 23","35 posts, #1 in town",["Mia","Sam","Leo"]),pc(c,"🌸 so pretty","25 posts",["Priya"])]},
+      {ai:`psst, ${faceRow(["Sam","Priya"])}<b>Sam and Priya</b> both saved Zoo Lights 👀 want me to see if they're in?`},
+      {pills:[pill("yes, ask them 💌",()=>{inv.multi=null;inv.when="tonight";inv.op="in";say([{me:"yes, ask them!"},{ai:`on it. here's a draft, change anything 💌`}]);setTimeout(()=>openInvite(a.id),900)}),
+              pill("just me tonight",()=>say([{me:"just me tonight"},{ai:`solo nights are underrated ✨ tap a card to see what creators posted`},after(0)]))]}])}
+  if(i===1){const xs=coffeeNear([39.7189,-104.9532]),top=xs[0].e,rec=top.by.map(b=>first(b.who));chat.lastPicks={i,title:"coffee near Cherry Creek",picks:xs.map(x=>[x.e,(x.e.by.find(b=>b.cap)||{}).cap||x.e.sub])};
+    say([{me:u||"best coffee near Cherry Creek?"},{ai:`say less ☕`},{ai:`your friends' go-tos, closest-ish first:`},
+      {cards:xs.map(x=>pc(x.e,`★ ${x.e.by.length} friend${x.e.by.length>1?"s":""}`,`${x.d.toFixed(1)} km away`))},
+      {ai:`${esc(top.title)} is the crowd fave: <b>${esc(whoTxt(top))}</b> all recommend it. want me to ask ${esc(rec[0])} what to order?`},
+      {pills:[pill(`ask ${rec[0]} 🙋`,()=>say([{me:`yes, ask ${rec[0]}`},{ai:`sent! I'll ping you when ${rec[0]} answers <span style="opacity:.6">(demo)</span>`},after(1)])),
+              pill("see Ashley's coffee list",()=>{say([{me:"show me Ashley's list"},{ai:`Ashley's “chic coffee in denver” has 14 spots ☕ opening it on the map…`}]);setTimeout(()=>{state.layer="recs";state.who="Ashley Poczekaj";state.cat=null;state.f.clear();document.querySelector('[data-tab=map]').click()},2400)})]}])}
+  if(i===2){const a=T("Larimer Lights"),b=T("Lady Jane"),c=T("The Cruise Room Bar");chat.lastPicks={i,title:"date night this weekend",picks:[[a,"lights over Denver's oldest block"],[b,(b.by.find(x=>x.cap)||{}).cap||b.sub],[c,(c.by.find(x=>x.cap)||{}).cap||c.sub]]};
+    say([{me:u||"a cozy date night this weekend?"},{ai:`ok romantic 🌹 here's the plan:`},{ai:`walk under Larimer Lights ✨ then a drink at one of these two your friends swear by`},
+      {cards:[pc(a,"✨ the walk","through Dec 31",["Leo"]),pc(b,"🎶 vinyl bar","★ 3 friends"),pc(c,"🍸 since 1933","★ Ashley's pick")]},
+      {ai:`also… ${faceRow(["Leo"])} <b>Leo</b> saved Larimer Lights for Saturday 👀 double date?`},
+      {pills:[pill("invite Leo 💌",()=>{inv.multi=null;inv.when="saturday";inv.op="date";say([{me:"invite Leo!"},{ai:`love that. draft's ready 💌`}]);setTimeout(()=>openInvite(a.id),900)}),
+              pill("keep it just us",()=>say([{me:"keep it just us"},{ai:`say no more 🤫`},after(2)]))]}])}
 }
-$("#askForm").addEventListener("submit",ev=>{ev.preventDefault();const v=$("#askIn").value.toLowerCase();$("#askIn").value="";
-  const i=/coffee|cafe|matcha|latte/.test(v)?1:/date|romantic|cozy|weekend/.test(v)?2:/tonight|now|today|do\b/.test(v)?0:-1;
-  if(i>=0){askState.thread=askState.thread.filter(t=>t.i!==i);ask(i)}else toast("in this demo, try one of the three questions")});
-// mini guide: the answer's picks, packaged for one person (Olivia's idea), in the same iMessage composer
-function openGuide(i){const R=ASK[i].build();inv.multi={title:R.guide,ids:R.picks.map(p=>p[0].id),why:R.picks.map(p=>p[1].replace(/”\s+\S+$/,"”"))};openInvite(R.picks[0][0].id)}
+$("#askForm").addEventListener("submit",ev=>{ev.preventDefault();const raw=$("#askIn").value.trim(),v=raw.toLowerCase();$("#askIn").value="";if(!raw||chat.busy)return;
+  const i=/coffee|cafe|matcha|latte/.test(v)?1:/date|romantic|cozy|weekend/.test(v)?2:/tonight|now|today|\bdo\b/.test(v)?0:-1;
+  if(i>=0)Q(i,raw)
+  else say([{me:raw},{ai:`ooh I wish 😅 in this demo I'm best at these:`},MENU()])});
+// mini guide: the picks from an answer, packaged for one person (Olivia's idea), in the iMessage composer
+function openGuide(i){const P=chat.lastPicks&&chat.lastPicks.i===i?chat.lastPicks:null;if(!P)return;
+  inv.multi={title:P.title,ids:P.picks.map(p=>p[0].id),why:P.picks.map(p=>String(p[1]).replace(/\s+/g," "))};openInvite(P.picks[0][0].id)}
 
 /* render + events */
 function render(fit){
@@ -849,8 +873,7 @@ document.addEventListener("click",ev=>{
   const iv=ev.target.closest("[data-invite]");
   if(iv){ev.stopPropagation();inv.multi=null;if(iv.dataset.preset){const [w,o]=iv.dataset.preset.split(",");inv.when=w;inv.op=o}return openInvite(+iv.dataset.invite)}
   const t=ev.target.closest("button");if(!t)return;const d=t.dataset;
-  if(d.ask!==undefined)return ask(+d.ask);
-  if(d.guide!==undefined)return openGuide(+d.guide);
+  if(d.pill){const p=PILL_ACT[d.pill];if(p&&!chat.busy)p.fn();return}
   if(d.askp)return toast(`question sent to ${d.askp} (demo)`);
   if(d.whoOpen){state.layer="recs";state.who=d.whoOpen;state.cat=null;state.f.clear();document.querySelector('[data-tab=map]').click();return}
   if(d.iw){inv.when=d.iw;return openInvite(inv.id)}
@@ -869,7 +892,7 @@ document.addEventListener("click",ev=>{
   else if(d.openEv!==undefined)openEvent(+d.openEv);
   else if(d.open!==undefined){const id=+d.open;if(state.mode==="map"&&state.active!==id)select(id,true,true);else openEvent(id)}
   else if(d.send!==undefined){const e=EVENTS[+d.send],u=e.link||(e.lat?dirOf(e):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+" Denver CO")}`);const copy=()=>{try{navigator.clipboard.writeText(u).then(()=>toast("link copied"),()=>toast(u))}catch(_){toast(u)}};if(navigator.share&&!HOSTED)navigator.share({title:e.title,url:u}).catch(copy);else copy()}
-  else if(d.tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));state.mode=d.tab;$("#app").dataset.mode=d.tab==="map"?"map":d.tab==="ask"?"ask":"list";
+  else if(d.tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));$("#scr").scrollTop=0;state.mode=d.tab;$("#app").dataset.mode=d.tab==="map"?"map":d.tab==="ask"?"ask":"list";
     render(false);if(d.tab==="map"&&map)setTimeout(()=>map.invalidateSize(),50)}
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeSheet();if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-save]")){ev.preventDefault();ev.target.click()}});
