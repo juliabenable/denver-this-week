@@ -38,9 +38,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .leaflet-control-attribution{background:var(--glass)!important;color:var(--mute)!important;font-size:8.5px!important;border-radius:6px 0 0 0}
 .leaflet-control-attribution a{color:var(--mute)!important}
 .leaflet-bottom{bottom:238px}
-.fab{position:absolute;right:14px;top:226px;z-index:21;width:42px;height:42px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink)}
+.fab{position:absolute;right:14px;top:254px;z-index:21;width:42px;height:42px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink)}
 .fab svg{width:20px;height:20px}
-@media (min-width:600px) and (min-height:860px){.fab{top:258px}}
+@media (min-width:600px) and (min-height:860px){.fab{top:286px}}
 
 /* night pins (original design) */
 .pin{--c:#fff;position:relative;width:16px;height:16px;border-radius:50%;background:var(--c);border:2.5px solid #0e0b16;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),0 0 18px 2px var(--c);transition:transform .35s cubic-bezier(.3,1.7,.5,1);margin:5px}
@@ -107,6 +107,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .top{position:absolute;left:0;right:0;top:0;z-index:20;padding:max(env(safe-area-inset-top),14px) 18px 22px;background:var(--head)}
 @media (min-width:600px) and (min-height:860px){.top{padding-top:50px}}
 .ttl{display:flex;align-items:flex-end;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.blogo{height:19px;width:auto;color:var(--ink);flex:none}
+.brand span{font-size:10.5px;color:var(--mute);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mark{font:900 37px/.9 var(--sans);letter-spacing:-.06em}
 .ph[data-theme=day] .mark{color:var(--ink)}
 .ph[data-theme=night] .mark{font-family:"Arial Black",var(--sans);background:linear-gradient(180deg,#fff 0%,#d9dde3 18%,#7c8591 38%,#f8fbff 50%,#5b6470 62%,#c9ced6 80%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a3f4a) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
@@ -153,8 +156,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 /* ask: a scripted chat with a friend who knows Denver. Places, quotes and recommenders are real;
    the friends who "saved" things are made up for the demo. */
 .ph[data-mode=ask] .days,.ph[data-mode=ask] .chips{display:none}
-.ph[data-mode=ask] .scr{padding-top:92px;padding-bottom:172px}
-@media (min-width:600px) and (min-height:860px){.ph[data-mode=ask] .scr{padding-top:124px}}
+.seg{display:flex;gap:4px;margin:4px 18px 4px;padding:4px;border-radius:99px;background:var(--surface2);border:1px solid var(--line)}
+.seg button{flex:1;padding:9px 0;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--mute);transition:all .25s}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(22,20,28,.12)}
+.ph[data-theme=night] .seg button.on{background:rgba(255,255,255,.14)}
+.seg i{font-style:normal;display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#ff3d77;color:#fff;font-size:10.5px;line-height:17px;margin-left:3px}
+.ph[data-mode=ask] .scr{padding-top:120px;padding-bottom:172px}
+@media (min-width:600px) and (min-height:860px){.ph[data-mode=ask] .scr{padding-top:152px}}
 .ask-bar{display:none;position:absolute;left:14px;right:14px;bottom:calc(max(env(safe-area-inset-bottom),14px) + 72px);z-index:24}
 @media (min-width:600px) and (min-height:860px){.ask-bar{bottom:96px}}
 .ph[data-mode=ask] .ask-bar{display:block}
@@ -167,7 +175,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .cv .who{font-size:11px;color:var(--mute);margin:10px 0 2px 40px}
 .m{display:flex;align-items:flex-end;gap:8px;max-width:100%}
 .m.me{justify-content:flex-end;margin-top:10px}
-.m .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--story);display:grid;place-items:center;color:#fff;font-size:13px;visibility:hidden}
+.m .av{flex:none;width:32px;height:32px;visibility:hidden}.m .av .benny{width:32px;height:32px;display:block}
+.benny .eyes{transform-origin:20px 21px;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:none}96%{transform:scaleY(.12)}}
+.bhero{display:flex;flex-direction:column;align-items:center;text-align:center;margin:4px 0 12px}
+.bhero .benny{width:76px;height:76px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(159,150,247,.35))}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.bhero b{font:400 30px/1 var(--serif);margin-top:6px}
+.bhero span{font-size:12.5px;color:var(--mute);margin-top:4px;max-width:30ch;line-height:1.4}
+.ask-bar input.ty{color:var(--ink)}
+.ask-bar .hint2{position:absolute;right:58px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--mute);pointer-events:none}
 .m.last .av{visibility:visible}
 .bb2{max-width:76%;padding:9px 13px;border-radius:20px;font-size:15.5px;line-height:1.32;background:#e9e9eb;color:#111;border-bottom-left-radius:6px}
 .ph[data-theme=night] .bb2{background:#2c2a3a;color:#fff}
@@ -236,8 +253,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .sv.on svg{fill:#ff3d77;stroke:#ff3d77}
 
 /* list */
-.scr{position:absolute;inset:0;overflow-y:auto;padding:218px 0 110px;scrollbar-width:none;z-index:2}
-@media (min-width:600px) and (min-height:860px){.scr{padding-top:250px}}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:246px 0 110px;scrollbar-width:none;z-index:2}
+@media (min-width:600px) and (min-height:860px){.scr{padding-top:278px}}
 .sec{display:flex;align-items:baseline;gap:8px;margin:22px 18px 10px}
 .sec h3{margin:0;font:italic 400 28px/1 var(--serif)}
 .sec em{font-style:normal;font-size:12px;color:var(--mute)}
@@ -307,6 +324,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .sh-acts>*{flex:1;text-align:center;padding:12px 0;border-radius:99px;font:600 13.5px/1 var(--sans);background:var(--surface2);border:1px solid var(--line)}
 .sh-acts .pri{background:var(--pri);color:var(--priInk);border-color:var(--pri);flex:1.4;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .sh-acts .pri svg{width:16px;height:16px}
+/* little speech bubbles for the fine print, like the caption note on the map */
+.tbs{display:flex;flex-wrap:wrap;gap:12px 8px;margin:16px 18px 6px}
+.tb{position:relative;padding:8px 13px;border-radius:18px;background:var(--surface);color:var(--ink);font:500 12.5px/1.3 var(--sans);box-shadow:0 4px 14px rgba(22,20,28,.12);animation:pop .35s cubic-bezier(.3,1.6,.5,1) both}
+.tb:after{content:"";position:absolute;left:18px;bottom:-5px;width:8px;height:8px;border-radius:50%;background:var(--surface);box-shadow:0 2px 4px rgba(22,20,28,.08)}
+.tb:before{content:"";position:absolute;left:12px;bottom:-11px;width:4px;height:4px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(22,20,28,.1)}
+.ph[data-theme=night] .tb,.ph[data-theme=night] .tb:after,.ph[data-theme=night] .tb:before{background:#2c2a3a}
+.tb .te{font-style:normal;margin-right:6px}.tb:nth-child(2){animation-delay:.08s}.tb:nth-child(3){animation-delay:.16s}
 .sh-src{margin:12px 18px 0;padding:10px 12px;border-radius:14px;background:var(--surface2);font-size:12px;color:var(--mute);line-height:1.45}
 .sh-h{margin:20px 18px 10px;font:italic 400 24px var(--serif)}
 .sh-h em{font:500 12px var(--sans);color:var(--mute);margin-left:6px;font-style:normal}
@@ -338,6 +362,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <div id="map"></div>
   <main class="scr" id="scr"></main>
   <header class="top">
+    <div class="brand"><svg class="blogo" viewBox="0 0 180 48" role="img" aria-label="Benable"><clipPath id="blc"><rect y="0.39" width="47.23" height="47.23" rx="9.54"/></clipPath><image href="data:image/png;base64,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" x="0" y="0.39" width="47.23" height="47.23" clip-path="url(#blc)"/><path d="M29.1066 23.2077C28.9177 23.1905 28.8662 22.9329 29.0379 22.847C30.0167 22.3147 30.8067 21.5419 31.3734 20.5459C32.0775 19.3266 32.4381 17.9871 32.4381 16.5102C32.4381 15.1192 32.1118 13.8141 31.4421 12.5776C30.7724 11.3412 29.7763 10.3451 28.4197 9.55517C27.0802 8.76522 25.4316 8.37024 23.5082 8.37024H13.7196C13.0155 8.37024 12.4316 8.95412 12.4316 9.65821V38.1653C12.4316 38.8694 13.0155 39.4533 13.7196 39.4533H28.2308C32.5412 39.4533 36.2333 36.1561 36.5081 31.8457C36.8001 27.3807 33.417 23.6198 29.1066 23.2077Z" fill="white"/><path d="M29.8954 32.9618C28.4872 33.6487 26.9244 33.9922 25.3789 33.9922C24.4 33.9922 23.4212 33.8548 22.4766 33.58C20.0381 32.8587 17.8915 31.193 16.552 28.9948C16.3631 28.6685 16.4489 28.2564 16.7752 28.0503C17.1015 27.8442 17.5137 27.9473 17.7026 28.2736C18.8531 30.1798 20.7422 31.6223 22.8544 32.2577C24.9667 32.8931 27.3194 32.687 29.3115 31.7253C29.6549 31.5536 30.0499 31.7081 30.2216 32.0516C30.3762 32.3779 30.2388 32.79 29.8954 32.9618Z" fill="#9F96F7"/><path d="M78.6982 22.0912C80.9037 21.2555 82.0188 19.5148 82.0188 17.2624C82.0188 13.2 78.9998 10.6459 74.1957 10.6459H64.9336V33.675H74.6828C79.4894 33.675 82.5058 31.0516 82.5058 27.0363C82.5058 24.6923 81.1583 22.8799 78.6982 22.0912ZM69.8292 14.9876H73.7061C75.7015 14.9876 77.002 15.9618 77.002 17.658C77.002 19.2602 75.7015 20.2813 73.7061 20.3036H69.8292V14.9876ZM74.1932 29.3357H69.8292V23.9505H74.1932C76.1885 23.9283 77.4891 25.0187 77.4891 26.6209C77.4891 28.3146 76.1885 29.3382 74.1932 29.3382V29.3357ZM175.48 27.3849C175.015 28.9624 173.67 29.892 171.883 29.892C169.329 29.892 167.798 27.9189 167.566 25.481H179.567C180.497 19.7225 176.944 15.4747 171.49 15.4747C166.035 15.4747 162.994 19.631 162.994 24.7368C162.994 29.8426 166.5 34.0236 171.863 34.0236C175.834 34.0459 179.199 31.9566 179.896 28.2206L175.485 27.3849H175.48ZM171.603 19.3071C173.529 19.3071 174.993 20.5385 175.109 22.4423H167.726C168.261 20.447 169.769 19.3071 171.603 19.3071ZM156.514 10.6483H161.248V33.6775H156.514V10.6459V10.6483ZM147.204 15.4772C145.323 15.4772 143.676 16.3352 142.561 17.7989V10.6483H137.826V33.6775H142.005L142.284 31.3335C143.399 33.0272 145.187 34.0508 147.207 34.0508C151.712 34.0508 154.961 30.3841 154.961 24.7418C154.961 19.0994 151.712 15.4797 147.207 15.4797L147.204 15.4772ZM146.3 29.7783C144.025 29.7783 142.539 27.8052 142.539 24.764C142.539 21.7228 143.956 19.772 146.3 19.772C148.643 19.772 150.176 21.6758 150.176 24.764C150.176 27.8522 148.574 29.7783 146.3 29.7783ZM127.333 15.4772C123.641 15.4772 120.902 17.7766 120.251 21.6288L124.568 22.1407C125.033 20.5385 126.054 19.4703 127.657 19.4703C129.422 19.4703 130.676 20.7016 130.676 22.6747V22.8379H128.122C123.525 22.8379 120.553 24.8332 120.553 28.7571C120.553 32.147 123.013 34.0731 126.124 34.0731C128.191 34.0731 129.978 33.0519 130.953 31.4967L131.232 33.7022H135.411V22.6747C135.433 18.4022 132.206 15.4772 127.333 15.4772ZM129.422 29.0118C128.888 29.5929 128.238 29.9415 127.496 30.0577C125.755 30.3124 124.756 29.3852 124.432 27.2712L130.723 26.3415C130.399 27.5258 129.956 28.4085 129.422 29.0118ZM92.5789 29.8945C90.0248 29.8945 88.4943 27.9214 88.2619 25.4835H100.264C101.193 19.725 97.6402 15.4772 92.1858 15.4772C86.7314 15.4772 83.6902 19.6335 83.6902 24.7393C83.6902 29.845 87.1962 34.0261 92.5591 34.0261C96.5053 34.0261 99.8482 31.9368 100.568 28.1983L96.1789 27.3849C95.7141 28.9624 94.369 29.892 92.5814 29.892L92.5789 29.8945ZM92.2995 19.3096C94.2256 19.3096 95.6894 20.5409 95.8056 22.4448H88.4226C88.9567 20.4494 90.4649 19.3096 92.2995 19.3096ZM118.439 22.0492V33.6799H113.704V23.0481C113.704 21.0058 112.451 19.7522 110.594 19.7522C108.551 19.7522 107.298 21.3544 107.298 23.5129V33.6799H102.563V15.8456H106.742L107.043 18.5159C108.017 16.5898 109.805 15.4747 111.988 15.4747C115.771 15.4747 118.419 18.0041 118.442 22.0442L118.439 22.0492Z" fill="currentColor"/></svg><span>local picks from creators + friends</span></div>
     <div class="ttl"><div class="mark">denver</div><div class="tw">this week</div><div class="dates"><b id="range"></b><span id="count"></span></div><button class="tg" id="tg" aria-label="Switch day or night design"></button></div>
     <nav class="days" id="days"></nav>
     <div class="chips" id="chips"></div>
@@ -350,7 +375,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button class="tab" data-tab="saved"><span class="bdg" id="bdg">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>saved</button>
     <button class="tab" data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9L12 3.5Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z"/></svg>ask</button>
   </nav>
-  <div class="ask-bar" id="askBar"><form id="askForm"><input id="askIn" autocomplete="off" placeholder="message denver…" aria-label="Ask a question"><button aria-label="Send">↑</button></form></div>
+  <div class="ask-bar" id="askBar"><form id="askForm"><input id="askIn" autocomplete="off" placeholder="message Benny…" aria-label="Ask a question"><button aria-label="Send">↑</button></form></div>
   <div class="scrim" id="scrim"></div>
   <section class="sheet" id="sheet"></section>
   <div class="toast" id="toast"></div>
@@ -513,7 +538,7 @@ function swapBase(){
     }
   }
 }
-const PAD={paddingTopLeft:[24,215],paddingBottomRight:[24,250]};
+const PAD={paddingTopLeft:[24,243],paddingBottomRight:[24,250]};
 const key=o=>o.lat.toFixed(4)+","+o.lon.toFixed(4);
 const icon=html=>L.divIcon({className:"",html,iconSize:[0,0],iconAnchor:[0,0]});
 
@@ -619,7 +644,7 @@ function renderDayPins(list){
 }
 function flyTo(e){
   if(!map||!e.lat)return;
-  const cap=zCap(L.latLng(e.lat,e.lon)),z=Math.min(Math.max(map.getZoom(),cap<ZMAX?13.5:14),cap),off=(250-215)/2;
+  const cap=zCap(L.latLng(e.lat,e.lon)),z=Math.min(Math.max(map.getZoom(),cap<ZMAX?13.5:14),cap),off=(250-243)/2;
   if(map.getMaxZoom()<z)map.setMaxZoom(z);
   const p=map.project([e.lat,e.lon],z).add([0,off]);
   const to=map.unproject(p,z),c=map.getCenter(),pc=map.latLngToContainerPoint(to),sz=map.getSize();
@@ -666,11 +691,13 @@ function hero(e,i){return `<button class="card" data-open="${e.id}" style="${art
   <div class="glass"><div class="wn">${whenTxt(e)}</div><h4>${esc(e.title.toLowerCase())}</h4><div class="wh">${esc(whereTxt(e))}</div>
   <div class="ln">${vb(e)}<span style="opacity:.8">${esc(e.sub)}</span></div></div></button>`}
 function row(e,i){return `<button class="row" data-open="${e.id}" style="animation-delay:${i*40}ms"><div class="th" style="${artE(e)}">${thumbE(e)?`<i class="vp">▶</i>`:`<b>${e.cat}</b>`}</div>
-  <div class="bd"><div class="wn">${whenTxt(e)}</div><h5>${esc(e.title.toLowerCase())}</h5><div class="wh">${esc(whereTxt(e))}</div><div class="mt">${priceP(e)}${e.rec||state.mode==="saved"?"":vb(e)}${crP(e)}</div>${state.mode==="saved"&&friendsSaved(e).length?`<div class="fsv">${faceRow(friendsSaved(e))}<span>${esc(andList(friendsSaved(e)))} saved this too</span><span role="button" tabindex="0" data-invite="${e.id}" data-preset="weekend,in" style="margin-left:auto;flex:none;white-space:nowrap;padding:4px 10px;border-radius:99px;background:#0a84ff;color:#fff;font-size:11px;font-weight:600">ask ${friendsSaved(e).length>1?"them":esc(friendsSaved(e)[0])}</span></div>`:""}</div><div class="acts">${svB(e.id)}${ivB(e.id)}</div></button>`}
+  <div class="bd"><div class="wn">${whenTxt(e)}</div><h5>${esc(e.title.toLowerCase())}</h5><div class="wh">${esc(whereTxt(e))}</div><div class="mt">${priceP(e)}${e.rec||state.mode==="saved"||state.listView==="mine"?"":vb(e)}${crP(e)}</div>${(state.mode==="saved"||state.listView==="mine")&&friendsSaved(e).length?`<div class="fsv">${faceRow(friendsSaved(e))}<span>${esc(andList(friendsSaved(e)))} saved this too</span><span role="button" tabindex="0" data-invite="${e.id}" data-preset="weekend,in" style="margin-left:auto;flex:none;white-space:nowrap;padding:4px 10px;border-radius:99px;background:#0a84ff;color:#fff;font-size:11px;font-weight:600">ask ${friendsSaved(e).length>1?"them":esc(friendsSaved(e)[0])}</span></div>`:""}</div><div class="acts">${svB(e.id)}${ivB(e.id)}</div></button>`}
+const seg=()=>`<div class="seg"><button class="${state.listView!=="mine"?"on":""}" data-lv="all">everything</button><button class="${state.listView==="mine"?"on":""}" data-lv="mine">my list${state.saved.size?` <i>${state.saved.size}</i>`:""}</button></div>`;
 function renderList(){
+  if(state.listView==="mine")return renderSaved(true);
   const list=visible();
   $("#count").textContent=`${list.length} picks`;
-  let h="",n=0;
+  let h=seg(),n=0;
   if(state.layer==="week"&&!state.cat&&![...state.f].some(k=>!PF_ONLY.has(k))){
     const ok=k=>(state.day==="all"||POSTS[k].date===state.day)&&!(state.f.has("tt")&&POSTS[k].pf!=="tiktok")&&!(state.f.has("ig")&&POSTS[k].pf!=="instagram");
     const byDate=(a,b)=>POSTS[b].date.localeCompare(POSTS[a].date)||(POSTS[b].likes||0)-(POSTS[a].likes||0);
@@ -695,10 +722,10 @@ function renderList(){
   h+=`<p class="note2">Everything here comes from creators' TikTok and Instagram posts from ${md(ALLD[ALLD.length-1])} to ${md(ALLD[0])}. Dates and details are what the posts say, so double-check before you go. ★ friend recs come from the dinner guests' Benable lists and posts. ● exact pin = the venue's address · ○ approx pin = placed from the venue name.</p><div class="end">that's denver ✿</div>`;
   $("#scr").innerHTML=h;
 }
-function renderSaved(){
+function renderSaved(inList){
   const list=EVENTS.filter(e=>state.saved.has(e.id));
   $("#count").textContent=`${list.length} saved`;
-  let h=`<div class="sec"><h3>saved</h3><em>your denver list</em></div>`+(list.length?list.map(row).join(""):`<div class="empty"><b>nothing saved</b>tap ♥ on any place</div>`);
+  let h=(inList?seg():"")+`<div class="sec"><h3>${inList?"my list":"saved"}</h3><em>your denver list</em></div>`+(list.length?list.map(row).join(""):`<div class="empty"><b>nothing saved</b>tap ♥ on any place</div>`);
   // places your friends saved that you haven't (demo friends)
   const fr=EVENTS.filter(e=>!e.rec&&!state.saved.has(e.id)&&friendsSaved(e).length).slice(0,10);
   if(fr.length)h+=`<div class="sec" style="margin-top:28px"><h3>friends are saving</h3><em>tap ♥ to plan it together</em></div>`+fr.map(row).join("");
@@ -713,6 +740,7 @@ const dirOf=e=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURICo
 const player=pid=>{const p=POSTS[pid];return `<div class="player"><iframe src="${embedSrc(p)}" style="height:${p.pf==="tiktok"?560:620}px" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe><a class="open" href="${postUrl(p)}" target="_blank" rel="noopener">open in ${pfName(p)} ↗</a></div>`};
 function openSheet(html){$("#sheet").innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="Close">✕</button>`+html;$("#sheet").scrollTop=0;$("#sheet").classList.add("show");$("#scrim").classList.add("show")}
 function closeSheet(){sheetId=null;$("#sheet").classList.remove("show");$("#scrim").classList.remove("show");setTimeout(()=>{if(!$("#sheet").classList.contains("show"))$("#sheet").innerHTML=""},450)}
+const tbs=xs=>`<div class="tbs">${xs.filter(Boolean).map(x=>`<span class="tb">${x.replace(/^(\S+)\s/,'<i class="te">$1</i>')}</span>`).join("")}</div>`;
 function openRec(id){
   const e=EVENTS[id],dir=e.lat?dirOf(e):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+" Denver CO")}`;
   const src=b=>b.pf==="benable"?`${first(b.who)}'s Benable list${b.list?` “${esc(b.list)}”`:""}`:`${b.pf==="tiktok"?"TikTok":"Instagram"}${b.date?" · "+md(b.date):""}`;
@@ -722,8 +750,8 @@ function openRec(id){
   <div class="sh-acts"><button class="pri" data-invite="${id}">${PLANE}invite a friend</button><a href="${dir}" target="_blank" rel="noopener">${e.lat?"directions":"maps"}</a>${svB(id).replace('class="sv','style="flex:0 0 44px;height:44px;padding:0" class="sv')}</div>
   <div class="sh-h">who recommends it <em>${e.by.length}</em></div><div class="who">${e.by.map(b=>`<div><b>${esc(b.who)}</b><i>${esc(b.h||"")} · ${src(b)}</i>${b.cap?`<p>“${esc(short(b.cap.replace(/\s+/g," "),220))}”</p>`:b.note?`<p>${esc(b.note)}</p>`:""}<a href="${b.u}" target="_blank" rel="noopener">${b.pf==="benable"?"open the list":"open the post"} ↗</a></div>`).join("")}</div>`;
   if(e.posts.length)h+=`<div class="sh-h">their posts <em>${nposts(e)}</em></div><div class="rail">${e.posts.map(pid=>tile(pid,true)).join("")}</div>`;
-  if(!e.lat)h+=`<div class="sh-src">No address on the list, so this one isn't pinned on the map.</div>`;
-  else if(e.approx)h+=`<div class="sh-src">Pin placed from the venue name.</div>`;
+  if(!e.lat)h+=tbs(["📍 no address on the list, so it's not on the map"]);
+  else if(e.approx)h+=tbs(["📍 pin placed from the venue name"]);
   openSheet(h+`<div style="height:20px"></div>`);
 }
 /* invite: looks like the iMessage you're about to send. Pick when + how to ask, tap the bubble to edit, send.
@@ -767,7 +795,7 @@ function openEvent(id){
   <div class="sh-bd"><div class="wn">${whenTxt(e)}</div><h2>${esc(e.title)}</h2>
   <div class="wh">${esc(e.venue)} <span>· ${esc(e.addr)}${e.hood?" · "+esc(e.hood):""}</span></div><p>${esc(e.sub)}${e.link?` <a href="${e.link}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">website ↗</a>`:""}</p></div>
   <div class="sh-acts"><button class="pri" data-invite="${id}">${PLANE}invite a friend</button><a href="${dir}" target="_blank" rel="noopener">directions</a>${svB(id).replace('class="sv','style="flex:0 0 44px;height:44px;padding:0" class="sv')}</div>
-  <div class="sh-src">From ${nposts(e)} by Denver creators, ${md(e.days[0])} to ${md(e.latest)}. Dates in the description are what the posts say: double-check before you go.${e.approx?"<br>Pin placed from the venue name.":""}</div>`;
+  ${tbs([`📸 ${nposts(e)} by Denver creators${e.days[0]===e.latest?`, ${md(e.latest)}`:`, ${md(e.days[0])} to ${md(e.latest)}`}`,"📅 dates are what the posts say, so double-check",e.approx?"📍 pin placed from the venue name":""])}`;
   if(e.posts.length)h+=`<div class="sh-h">what creators posted <em>${nposts(e)}</em></div><div class="rail">${e.posts.map(pid=>tile(pid,true)).join("")}</div>`;
   openSheet(h+`<div style="height:20px"></div>`);
 }
@@ -778,7 +806,7 @@ function openPost(pid){
   const media=!HOSTED?player(pid):`<a class="vbig" href="${postUrl(p)}" target="_blank" rel="noopener"${t?` style="background-image:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 70%,rgba(0,0,0,.6)),url(${t})"`:""}><span class="pf">${pfName(p)}${du?" · "+du:""}</span><span class="pl">▶</span><span class="go">watch on ${pfName(p)} ↗</span></a>`;
   openSheet(`<div class="sh-bd" style="padding-top:4px"><div class="wn">${pfName(p)} · ${esc(p.h)} · ${dt}${s?" · "+s:""}</div>${p.venue?`<div class="wh" style="margin-top:4px">${esc(p.venue)}${p.hood?` <span>· ${esc(p.hood)}</span>`:""}</div>`:""}</div>
   ${media}
-  <div class="sh-bd"><p class="capfull">${esc(capOf(pid))}</p>${note?`<div class="sh-src" style="margin:0 0 10px">Paid or promo post: the creator tagged this ${esc(note)}.</div>`:""}${p.approx?`<div class="sh-src" style="margin:0 0 10px">Pin placed from the venue name.</div>`:""}</div>
+  <div class="sh-bd"><p class="capfull">${esc(capOf(pid))}</p>${note?tbs([`🏷️ paid or promo post: ${esc(note)}`]):""}${p.approx?tbs(["📍 pin placed from the venue name"]):""}</div>
   <div class="sh-acts"><a class="pri" href="${postUrl(p)}" target="_blank" rel="noopener">open in ${pfName(p)} ↗</a>${ev?`<button data-open-ev="${ev.id}">${ev.rec?"see the rec":"see the place"}</button>`:p.lat?`<a href="${dirOf({venue:p.venue,addr:p.addr})}" target="_blank" rel="noopener">directions</a>`:""}</div><div style="height:20px"></div>`);
 }
 
@@ -787,6 +815,8 @@ function openPost(pid){
    friends for the demo. Ideas from the Olivia sessions: who else saved it, shared tastes, ask a trusted local
    (Tony, Nov 23: AI routes you to a person, not a chat room), and a mini guide you send to one person. */
 const T=t=>EVENTS.find(e=>e.title===t);
+// Benny: a little Benable-gradient buddy with a blink
+const BENNY=`<svg class="benny" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".5" stop-color="#ff7eb3"/><stop offset="1" stop-color="#9f96f7"/></linearGradient></defs><path d="M20 8V4.5" stroke="#9f96f7" stroke-width="2" stroke-linecap="round"/><path d="M20 .6l1 2 2.1.4-1.6 1.4.4 2.1L20 5.5l-1.9 1 .4-2.1L16.9 3l2.1-.4z" fill="#ffd166"/><rect x="4" y="8" width="32" height="29" rx="14" fill="url(#bng)"/><g class="eyes"><ellipse cx="14.5" cy="21" rx="2.3" ry="2.9" fill="#1d1630"/><ellipse cx="25.5" cy="21" rx="2.3" ry="2.9" fill="#1d1630"/><circle cx="15.3" cy="20" r=".85" fill="#fff"/><circle cx="26.3" cy="20" r=".85" fill="#fff"/></g><ellipse cx="10.6" cy="26" rx="2.4" ry="1.4" fill="#fff" opacity=".4"/><ellipse cx="29.4" cy="26" rx="2.4" ry="1.4" fill="#fff" opacity=".4"/><path d="M16.6 27.2q3.4 2.9 6.8 0" stroke="#1d1630" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
 const KM=(e,[la,lo])=>Math.hypot((e.lat-la)*111,(e.lon-lo)*85.4);
 const FRIENDS={Sam:"#f97316",Priya:"#8b5cf6",Leo:"#14b8a6",Mia:"#ec4899"};
 const faceRow=ns=>`<span class="fc2">${ns.map(n=>`<i style="background:${FRIENDS[n]||"#64748b"}">${n[0]}</i>`).join("")}</span>`;
@@ -804,31 +834,30 @@ const chat={log:[],busy:false,started:false,last:null};
 const PILL_ACT={};
 let pillN=0;
 const pill=(label,fn)=>{const k="p"+(pillN++);PILL_ACT[k]={label,fn};return k};
-function say(steps){chat.busy=true;const run=()=>{if(!steps.length){chat.busy=false;drawChat();return}
+function say(steps){chat.busy=true;const run=()=>{if(!steps.length){chat.busy=false;drawChat();typer.on=false;typer.start();return}
   const st=steps.shift();
   if(st.ai||st.cards){chat.typing=true;drawChat(true);setTimeout(()=>{chat.typing=false;chat.log.push({...st,t:Date.now()});drawChat(true);setTimeout(run,260)},st.cards?650:Math.min(1100,380+st.ai.length*11))}
   else{chat.log.push({...st,t:Date.now()});drawChat(true);setTimeout(run,250)}};run()}
 function drawChat(scroll){
   if(state.mode!=="ask")return;
-  const L=chat.log,now=Date.now();let h=`<div class="cv"><div class="stamp">today ${new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase()}</div>`;
+  const L=chat.log,now=Date.now();let h=`<div class="cv"><div class="bhero">${BENNY}<b>hi, I'm Benny</b><span>your Denver friend. I know what creators are posting and what your friends love.</span></div><div class="stamp">today ${new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase()}</div>`;
   L.forEach((st,i)=>{const nx=L[i+1],nw=now-st.t<500?" new":"";
     if(st.me)h+=`<div class="m me${nw}"><div class="bb2">${esc(st.me)}</div></div>`;
     else if(st.ai){const first=!L[i-1]||!(L[i-1].ai||L[i-1].cards),last=!(nx&&(nx.ai||nx.cards))&&!chat.typing||(!nx&&!chat.typing);
-      if(first)h+=`<div class="who">denver ✦</div>`;
-      h+=`<div class="m${last&&!(nx&&nx.cards)?" last":""}${nw}"><span class="av">✦</span><div class="bb2">${st.ai}</div></div>`}
+      if(first)h+=`<div class="who">benny</div>`;
+      h+=`<div class="m${last&&!(nx&&nx.cards)?" last":""}${nw}"><span class="av">${BENNY}</span><div class="bb2">${st.ai}</div></div>`}
     else if(st.cards)h+=`<div class="crs${nw}">${st.cards.join("")}</div>`;
     else if(st.pills&&i===L.length-1&&!chat.busy)h+=`<div class="pills${nw}">${st.pills.map(k=>`<button class="pill2" data-pill="${k}">${PILL_ACT[k].label}</button>`).join("")}</div>`;
   });
-  if(chat.typing)h+=`<div class="m last new"><span class="av">✦</span><div class="bb2" style="padding:0"><span class="typing"><i></i><i></i><i></i></span></div></div>`;
+  if(chat.typing)h+=`<div class="m last new"><span class="av">${BENNY}</span><div class="bb2" style="padding:0"><span class="typing"><i></i><i></i><i></i></span></div></div>`;
   h+=`<p class="fine">demo · Sam, Priya, Leo and Mia are made-up friends</p></div>`;
   const sc=$("#scr");sc.innerHTML=h;if(scroll)requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:"smooth"}));
 }
 const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffee near Cherry Creek",()=>Q(1)),pill("🌹 date night this weekend",()=>Q(2))]});
-function renderAsk(){$("#count").textContent="ask denver";
-  if(!chat.started){chat.started=true;say([{ai:`hey! 👋`},{ai:`I know what Denver creators are posting and what your friends love. what are you up for?`},MENU()])}else drawChat()}
+function renderAsk(){$("#count").textContent="ask benny";
+  if(!chat.started){chat.started=true;say([{ai:`hey! 👋 ask me anything about Denver`},{ai:`I typed one for you below, just hit send ↓`}])}else drawChat();typer.start()}
 const done=new Set();
-function after(i){const left=[0,1,2].filter(k=>!done.has(k));
-  return {pills:[pill("💌 send it as a mini guide",()=>openGuide(i)),...left.map(k=>[pill("🌙 tonight?",()=>Q(0)),pill("☕ coffee?",()=>Q(1)),pill("🌹 date night?",()=>Q(2))][k])]}}
+function after(i){return {pills:[pill("💌 send it as a mini guide",()=>openGuide(i))]}}
 function Q(i,u){done.add(i);
   if(i===0){const a=T("Zoo Lights"),b=T("Denver Christkindlmarket"),c=T("Blossoms of Light");chat.lastPicks={i,title:"tonight",picks:[[a,"value night tonight, per creators"],[b,"open nightly til Dec 23"],[c,"the light walk creators rate best"]]};
     say([{me:u||"what should I do tonight?"},{ai:`ooh ok, it's a Wednesday 🌙`},{ai:`creators are all over these three right now:`},
@@ -849,7 +878,19 @@ function Q(i,u){done.add(i);
       {pills:[pill("invite Leo 💌",()=>{inv.multi=null;inv.when="saturday";inv.op="date";say([{me:"invite Leo!"},{ai:`love that. draft's ready 💌`}]);setTimeout(()=>openInvite(a.id),900)}),
               pill("keep it just us",()=>say([{me:"keep it just us"},{ai:`say no more 🤫`},after(2)]))]}])}
 }
-$("#askForm").addEventListener("submit",ev=>{ev.preventDefault();const raw=$("#askIn").value.trim(),v=raw.toLowerCase();$("#askIn").value="";if(!raw||chat.busy)return;
+const SUGG=["what should I do tonight?","best coffee near Cherry Creek?","a cozy date night this weekend?"];
+const typer={on:false,tm:null,auto:false,start(){if(this.on)return;this.on=true;this.loop()},stop(){this.on=false;clearTimeout(this.tm)},
+  next(){const left=SUGG.map((q,k)=>k).filter(k=>!done.has(k));return left.length?SUGG[left[0]]:null},
+  loop(){const el=$("#askIn");if(!this.on||state.mode!=="ask"){this.on=false;return}
+    if(document.activeElement===el||chat.busy){this.tm=setTimeout(()=>this.loop(),400);return}
+    const q=this.next();if(!q){if(this.auto)el.value="";this.on=false;return}
+    if(this.auto&&el.value===q){this.tm=setTimeout(()=>this.loop(),600);return}
+    // type it out
+    this.auto=true;el.value="";let n=0;const tick=()=>{if(!this.on||document.activeElement===el)return this.loop();el.value=q.slice(0,++n);if(n<q.length)this.tm=setTimeout(tick,32+Math.random()*40);else this.tm=setTimeout(()=>this.loop(),600)};tick()}};
+$("#askIn").addEventListener("focus",()=>{const el=$("#askIn");if(typer.auto){typer.auto=false;el.select()}});
+$("#askIn").addEventListener("input",()=>{typer.auto=false});
+$("#askIn").addEventListener("blur",()=>{if(!$("#askIn").value){typer.on=false;setTimeout(()=>typer.start(),900)}});
+$("#askForm").addEventListener("submit",ev=>{typer.auto=false;ev.preventDefault();const raw=$("#askIn").value.trim(),v=raw.toLowerCase();$("#askIn").value="";if(!raw||chat.busy)return;
   const i=/coffee|cafe|matcha|latte/.test(v)?1:/date|romantic|cozy|weekend/.test(v)?2:/tonight|now|today|\bdo\b/.test(v)?0:-1;
   if(i>=0)Q(i,raw)
   else say([{me:raw},{ai:`ooh I wish 😅 in this demo I'm best at these:`},MENU()])});
@@ -873,6 +914,7 @@ document.addEventListener("click",ev=>{
   const iv=ev.target.closest("[data-invite]");
   if(iv){ev.stopPropagation();inv.multi=null;if(iv.dataset.preset){const [w,o]=iv.dataset.preset.split(",");inv.when=w;inv.op=o}return openInvite(+iv.dataset.invite)}
   const t=ev.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.lv){state.listView=d.lv;$("#scr").scrollTop=0;render(false);return}
   if(d.pill){const p=PILL_ACT[d.pill];if(p&&!chat.busy)p.fn();return}
   if(d.askp)return toast(`question sent to ${d.askp} (demo)`);
   if(d.whoOpen){state.layer="recs";state.who=d.whoOpen;state.cat=null;state.f.clear();document.querySelector('[data-tab=map]').click();return}
