@@ -172,11 +172,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .ask-bar button{width:34px;height:34px;border-radius:50%;background:#0a84ff;color:#fff;font:700 16px/1 var(--sans)}
 .cv{display:flex;flex-direction:column;gap:3px;padding:0 12px}
 .cv .stamp{align-self:center;font-size:11px;color:var(--mute);margin:4px 0 8px}
-.cv .who{font-size:11px;color:var(--mute);margin:10px 0 2px 40px}
+.cv .who{font-size:11px;font-weight:600;color:var(--mute);margin:12px 0 4px 42px;letter-spacing:.02em}
 .m{display:flex;align-items:flex-end;gap:8px;max-width:100%}
 .m.me{justify-content:flex-end;margin-top:10px}
 .m .av{flex:none;width:32px;height:32px;visibility:hidden}.m .av .benny{width:32px;height:32px;display:block}
 .benny .eyes{transform-origin:20px 21px;animation:blink 4.2s infinite}
+.m .av .bimg{border-radius:50%;object-fit:cover;object-position:50% 30%;transform:scale(1.02);background:#dfe9f5}.bhero .bimg{border-radius:26px;object-fit:cover;width:104px!important;height:104px!important}
 @keyframes blink{0%,94%,100%{transform:none}96%{transform:scaleY(.12)}}
 .bhero{display:flex;flex-direction:column;align-items:center;text-align:center;margin:4px 0 12px}
 .bhero .benny{width:76px;height:76px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(159,150,247,.35))}
@@ -186,8 +187,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .ask-bar input.ty{color:var(--ink)}
 .ask-bar .hint2{position:absolute;right:58px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--mute);pointer-events:none}
 .m.last .av{visibility:visible}
-.bb2{max-width:76%;padding:9px 13px;border-radius:20px;font-size:15.5px;line-height:1.32;background:#e9e9eb;color:#111;border-bottom-left-radius:6px}
-.ph[data-theme=night] .bb2{background:#2c2a3a;color:#fff}
+.bb2{position:relative;max-width:78%;padding:10px 15px;border-radius:22px;font-size:15.5px;line-height:1.34;background:var(--surface);color:var(--ink);box-shadow:0 5px 16px rgba(22,20,28,.10)}
+.ph[data-theme=night] .bb2{background:#2c2a3a;color:#fff;box-shadow:0 5px 16px rgba(0,0,0,.35)}
+.m.last:not(.me) .bb2:after{content:"";position:absolute;left:-7px;bottom:7px;width:9px;height:9px;border-radius:50%;background:inherit;box-shadow:0 2px 5px rgba(22,20,28,.08)}
+.m.last:not(.me) .bb2:before{content:"";position:absolute;left:-14px;bottom:2px;width:5px;height:5px;border-radius:50%;background:inherit}
+.bb2 em{font-style:normal;font-weight:700;color:#7c6cf0}.ph[data-theme=night] .bb2 em{color:#b9b0ff}
 .m.me .bb2{background:#0a84ff;color:#fff;border-radius:20px;border-bottom-right-radius:6px}
 .m.new .bb2,.m.new .crs,.pills.new{animation:popin .32s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes popin{from{opacity:0;transform:translateY(8px) scale(.94)}}
@@ -202,7 +206,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .pc i{display:block;font-style:normal;font-size:11px;opacity:.85;margin-top:3px}
 .pc .fc2{position:absolute;right:8px;top:8px}
 .fc2{display:flex}.fc2 i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:grid;place-items:center;font:700 9.5px var(--sans);font-style:normal;color:#fff}.fc2 i:first-child{margin-left:0}
-.bb2 .fc2{display:inline-flex;vertical-align:-6px;margin-right:3px}.bb2 .fc2 i{border-color:#e9e9eb}
+.bb2 .fc2{display:inline-flex;vertical-align:-6px;margin-right:3px}.bb2 .fc2 i{border-color:var(--surface)}
 .ph[data-theme=night] .bb2 .fc2 i{border-color:#2c2a3a}
 .pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0 2px 38px}
 .pill2{padding:8px 13px;border-radius:99px;border:1.5px solid #0a84ff;color:#0a84ff;font-size:13.5px;font-weight:600;background:var(--surface)}
@@ -816,7 +820,7 @@ function openPost(pid){
    (Tony, Nov 23: AI routes you to a person, not a chat room), and a mini guide you send to one person. */
 const T=t=>EVENTS.find(e=>e.title===t);
 // Benny: a little Benable-gradient buddy with a blink
-const BENNY=`<svg class="benny" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".5" stop-color="#ff7eb3"/><stop offset="1" stop-color="#9f96f7"/></linearGradient></defs><path d="M20 8V4.5" stroke="#9f96f7" stroke-width="2" stroke-linecap="round"/><path d="M20 .6l1 2 2.1.4-1.6 1.4.4 2.1L20 5.5l-1.9 1 .4-2.1L16.9 3l2.1-.4z" fill="#ffd166"/><rect x="4" y="8" width="32" height="29" rx="14" fill="url(#bng)"/><g class="eyes"><ellipse cx="14.5" cy="21" rx="2.3" ry="2.9" fill="#1d1630"/><ellipse cx="25.5" cy="21" rx="2.3" ry="2.9" fill="#1d1630"/><circle cx="15.3" cy="20" r=".85" fill="#fff"/><circle cx="26.3" cy="20" r=".85" fill="#fff"/></g><ellipse cx="10.6" cy="26" rx="2.4" ry="1.4" fill="#fff" opacity=".4"/><ellipse cx="29.4" cy="26" rx="2.4" ry="1.4" fill="#fff" opacity=".4"/><path d="M16.6 27.2q3.4 2.9 6.8 0" stroke="#1d1630" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+const BENNY=window.BENNY_IMG?`<img class="benny bimg" src="${window.BENNY_IMG}" alt="">`:`<svg class="benny" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".5" stop-color="#ff7eb3"/><stop offset="1" stop-color="#9f96f7"/></linearGradient></defs><path d="M20 8V4.5" stroke="#9f96f7" stroke-width="2" stroke-linecap="round"/><path d="M20 .6l1 2 2.1.4-1.6 1.4.4 2.1L20 5.5l-1.9 1 .4-2.1L16.9 3l2.1-.4z" fill="#ffd166"/><rect x="4" y="8" width="32" height="29" rx="14" fill="url(#bng)"/><g class="eyes"><ellipse cx="14.5" cy="21" rx="2.3" ry="2.9" fill="#1d1630"/><ellipse cx="25.5" cy="21" rx="2.3" ry="2.9" fill="#1d1630"/><circle cx="15.3" cy="20" r=".85" fill="#fff"/><circle cx="26.3" cy="20" r=".85" fill="#fff"/></g><ellipse cx="10.6" cy="26" rx="2.4" ry="1.4" fill="#fff" opacity=".4"/><ellipse cx="29.4" cy="26" rx="2.4" ry="1.4" fill="#fff" opacity=".4"/><path d="M16.6 27.2q3.4 2.9 6.8 0" stroke="#1d1630" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
 const KM=(e,[la,lo])=>Math.hypot((e.lat-la)*111,(e.lon-lo)*85.4);
 const FRIENDS={Sam:"#f97316",Priya:"#8b5cf6",Leo:"#14b8a6",Mia:"#ec4899"};
 const faceRow=ns=>`<span class="fc2">${ns.map(n=>`<i style="background:${FRIENDS[n]||"#64748b"}">${n[0]}</i>`).join("")}</span>`;
@@ -840,11 +844,11 @@ function say(steps){chat.busy=true;const run=()=>{if(!steps.length){chat.busy=fa
   else{chat.log.push({...st,t:Date.now()});drawChat(true);setTimeout(run,250)}};run()}
 function drawChat(scroll){
   if(state.mode!=="ask")return;
-  const L=chat.log,now=Date.now();let h=`<div class="cv"><div class="bhero">${BENNY}<b>hi, I'm Benny</b><span>your Denver friend. I know what creators are posting and what your friends love.</span></div><div class="stamp">today ${new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase()}</div>`;
+  const L=chat.log,now=Date.now();let h=`<div class="cv"><div class="bhero">${BENNY}<b>Benny</b><span>reads every Denver creator post so you don't have to</span></div><div class="stamp">today ${new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase()}</div>`;
   L.forEach((st,i)=>{const nx=L[i+1],nw=now-st.t<500?" new":"";
     if(st.me)h+=`<div class="m me${nw}"><div class="bb2">${esc(st.me)}</div></div>`;
     else if(st.ai){const first=!L[i-1]||!(L[i-1].ai||L[i-1].cards),last=!(nx&&(nx.ai||nx.cards))&&!chat.typing||(!nx&&!chat.typing);
-      if(first)h+=`<div class="who">benny</div>`;
+      if(first)h+=`<div class="who">Benny 🦬</div>`;
       h+=`<div class="m${last&&!(nx&&nx.cards)?" last":""}${nw}"><span class="av">${BENNY}</span><div class="bb2">${st.ai}</div></div>`}
     else if(st.cards)h+=`<div class="crs${nw}">${st.cards.join("")}</div>`;
     else if(st.pills&&i===L.length-1&&!chat.busy)h+=`<div class="pills${nw}">${st.pills.map(k=>`<button class="pill2" data-pill="${k}">${PILL_ACT[k].label}</button>`).join("")}</div>`;
@@ -855,7 +859,13 @@ function drawChat(scroll){
 }
 const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffee near Cherry Creek",()=>Q(1)),pill("🌹 date night this weekend",()=>Q(2))]});
 function renderAsk(){$("#count").textContent="ask benny";
-  if(!chat.started){chat.started=true;say([{ai:`hey! 👋 ask me anything about Denver`},{ai:`I typed one for you below, just hit send ↓`}])}else drawChat();typer.start()}
+  if(!chat.started){chat.started=true;
+    const day=ALLD[0],n=Object.values(POSTS).filter(p=>p.date===day&&p.kind!=="rec").length;
+    const top=EVENTS.filter(e=>!e.rec).map(e=>[e,e.posts.filter(k=>POSTS[k].date===day).length]).sort((a,b)=>b[1]-a[1])[0];
+    say([{ai:`okay so. <em>${n} new Denver posts</em> ${day===TODAY?"today":"on "+md(day)} 👀`},
+         {ai:`the spot everyone's posting: <em>${esc(top[0].title)}</em> ${EMO[top[0].cat]||"✨"}`},
+         {ai:`what are you in the mood for? I started typing one for you ↓`}])}
+  else drawChat();typer.start()}
 const done=new Set();
 function after(i){return {pills:[pill("💌 send it as a mini guide",()=>openGuide(i))]}}
 function Q(i,u){done.add(i);
