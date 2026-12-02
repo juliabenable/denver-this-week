@@ -108,6 +108,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @media (min-width:600px) and (min-height:860px){.top{padding-top:50px}}
 .ttl{display:flex;align-items:flex-end;gap:10px}
 .tg{display:none!important}
+.wlink{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 11px 6px 12px;border-radius:99px;background:var(--surface);box-shadow:0 0 0 1px var(--line,rgba(0,0,0,.08));font:600 12.5px/1 var(--sans);color:var(--ink);text-decoration:none}.wlink svg{width:11px;height:11px;opacity:.6}
 .bmark{width:34px;height:34px;flex:none;align-self:center;margin-right:2px}
 .brand{display:flex;align-items:center;gap:8px;margin:0 0 9px}
 .blogo{height:19px;width:auto;color:var(--ink);flex:none}
@@ -800,7 +801,7 @@ function openEvent(id){
   const dir=dirOf(e);
   let h=`<div class="sh-art${thumbE(e)?" th":""}" style="${artE(e)}">${thumbE(e)?"":`<span class="big">${e.cat}</span>`}<div class="tl">${priceP(e)}${has(e,"kids")?`<span class="pill">with kids</span>`:""}${has(e,"outdoors")?`<span class="pill">outdoors</span>`:""}</div></div>
   <div class="sh-bd"><div class="wn">${whenTxt(e)}</div><h2>${esc(e.title)}</h2>
-  <div class="wh">${esc(e.venue)} <span>· ${esc(e.addr)}${e.hood?" · "+esc(e.hood):""}</span></div><p>${esc(e.sub)}${e.link?` <a href="${e.link}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">website ↗</a>`:""}</p></div>
+  <div class="wh">${esc(e.venue)} <span>· ${esc(e.addr)}${e.hood?" · "+esc(e.hood):""}</span></div><p>${esc(e.sub)}</p>${e.link?`<a class="wlink" href="${e.link}" target="_blank" rel="noopener">${esc(e.link.replace(/^https?:\/\/(www\.)?/,"").replace(/\/.*$/,""))}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`:""}</div>
   <div class="sh-acts"><button class="pri" data-invite="${id}">${PLANE}invite a friend</button><a href="${dir}" target="_blank" rel="noopener">directions</a>${svB(id).replace('class="sv','style="flex:0 0 44px;height:44px;padding:0" class="sv')}</div>
   ${tbs([`📸 ${nposts(e)} by Denver creators${e.days[0]===e.latest?`, ${md(e.latest)}`:`, ${md(e.days[0])} to ${md(e.latest)}`}`,"📅 dates are what the posts say, so double-check",e.approx?"📍 pin placed from the venue name":""])}`;
   if(e.posts.length)h+=`<div class="sh-h">what creators posted <em>${nposts(e)}</em></div><div class="rail">${e.posts.map(pid=>tile(pid,true)).join("")}</div>`;
