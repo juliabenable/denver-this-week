@@ -150,17 +150,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .dk .sv.iv{right:42px}.dk .wn{padding-right:64px}
 .sv.iv svg{fill:none!important;stroke:currentColor!important}
 .row .acts{display:flex;flex-direction:column;gap:6px;flex:none}
-/* invite sheet */
-.inv{padding:4px 18px 0}
-.inv .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
-.inv .cr{display:flex;gap:6px;flex-wrap:wrap}
-.inv textarea{width:100%;min-height:118px;margin-top:4px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:400 15px/1.4 var(--sans);resize:vertical}
-.inv textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-.inv .hint{font-size:11.5px;color:var(--mute);line-height:1.45;margin:10px 0 0}
-.inv-acts{display:flex;flex-direction:column;gap:8px;padding:14px 18px 0}
-.inv-acts>*{display:block;text-align:center;padding:14px 0;border-radius:99px;font:600 14.5px/1 var(--sans);background:var(--surface2);border:1px solid var(--line)}
-.inv-acts .pri{background:#34c759;border-color:#34c759;color:#fff}
-.inv-acts .row2{display:flex;gap:8px;padding:0;background:none;border:0}.inv-acts .row2>*{flex:1;padding:13px 0;border-radius:99px;font:600 13.5px/1 var(--sans);background:var(--surface2);border:1px solid var(--line)}
+/* invite sheet: a little iMessage preview */
+.ihd{padding:2px 18px 12px;display:flex;flex-direction:column;gap:2px}
+.ihd b{font:400 30px/1 var(--serif)}.ihd span{font-size:13px;color:var(--mute)}
+.phone{margin:0 14px;border-radius:26px;background:linear-gradient(180deg,#f7f7f9,#eef0f4);border:1px solid var(--line);overflow:hidden}
+.ph[data-theme=night] .phone{background:linear-gradient(180deg,#1c1a26,#14121d)}
+.phone .to{padding:10px 16px;font-size:13px;color:#8e8e93;border-bottom:1px solid rgba(0,0,0,.06)}.phone .to span{color:#8e8e93;margin-right:4px}
+.ph[data-theme=night] .phone .to{border-color:rgba(255,255,255,.08)}
+.thread{padding:14px 14px 12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bub{max-width:86%;background:#0a84ff;border-radius:20px 20px 6px 20px;padding:9px 13px;box-shadow:0 2px 8px rgba(10,132,255,.25)}
+.bub textarea{display:block;width:100%;min-width:200px;border:0;background:none;color:#fff;font:400 15.5px/1.32 -apple-system,var(--sans);resize:none;overflow:hidden;padding:0}
+.bub textarea:focus{outline:none}.bub:focus-within{box-shadow:0 0 0 3px rgba(10,132,255,.3)}
+.lcard{width:min(86%,250px);border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.08);display:block;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ph[data-theme=night] .lcard{background:#2a2737;border-color:rgba(255,255,255,.1)}
+.lcard .li{display:block;height:120px;background:#ddd center 35%/cover}
+.lcard .lt{display:flex;flex-direction:column;gap:2px;padding:8px 11px 9px}
+.lcard b{font-size:13px;color:var(--ink)}.lcard i{font-style:normal;font-size:11px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tap{font-size:10.5px;color:#8e8e93;margin-top:2px}
+.ik{margin:16px 18px 8px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ir{display:flex;gap:7px;overflow-x:auto;padding:0 18px 2px;scrollbar-width:none}.ir::-webkit-scrollbar{display:none}
+.ic{flex:none;padding:9px 14px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);font-size:13.5px;font-weight:500;white-space:nowrap;transition:transform .2s cubic-bezier(.3,1.7,.5,1),background .2s}
+.ic.on{background:#0a84ff;border-color:#0a84ff;color:#fff;transform:scale(1.04)}
+.inv-acts{display:flex;flex-direction:column;gap:8px;padding:18px 18px 0}
+.inv-acts .pri{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 0;border-radius:99px;font:600 15px/1 var(--sans);background:#0a84ff;color:#fff;box-shadow:0 8px 20px rgba(10,132,255,.3)}
+.inv-acts .pri svg{width:17px;height:17px}
+.inv-acts .row2{display:flex;gap:8px}.inv-acts .row2>*{flex:1;text-align:center;padding:12px 0;border-radius:99px;font:600 13px/1 var(--sans);background:var(--surface2);border:1px solid var(--line)}
 .dk .sv svg{width:15px;height:15px}
 .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;font:normal 11px/30px var(--sans);text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 
@@ -390,7 +404,7 @@ function renderHeader(){
       `<button class="day who ${state.who===w?"on":""}" data-who="${esc(w)}"><i>${n} recs</i><b>${esc(first(w).toLowerCase())}</b><s></s></button>`).join("")}
   $("#days").innerHTML=h;
   const nr=EVENTS.filter(e=>e.rec).length;
-  $("#chips").innerHTML=`<button class="chip lay ${state.layer==="week"?"on":""}" data-l="week">▶ this week</button><button class="chip lay ${state.layer==="recs"?"on":""}" data-l="recs">★ friend recs ${nr}</button><span class="chip sep"></span>`+FILTERS.map(([k,l])=>`<button class="chip ${state.f.has(k)?"on":""}" data-f="${k}">${l}</button>`).join("")+`<span class="chip sep"></span>`+Object.keys(CATS).filter(c=>EVENTS.some(e=>e.cat===c)).map(c=>`<button class="chip ${state.cat===c?"on":""}" data-c="${c}"><i style="background:${CATS[c][0]}"></i>${c}</button>`).join("");
+  $("#chips").innerHTML=`<button class="chip lay ${state.layer==="week"?"on":""}" data-l="week">▶ this week</button><button class="chip lay ${state.layer==="recs"?"on":""}" data-l="recs">★ friend recs ${nr}</button><span class="chip sep"></span>`+Object.keys(CATS).filter(c=>EVENTS.some(e=>e.cat===c&&(state.layer==="recs")===!!e.rec)).map(c=>`<button class="chip ${state.cat===c?"on":""}" data-c="${c}"><i style="background:${CATS[c][0]}"></i>${c}</button>`).join("")+(state.layer==="recs"?"":`<span class="chip sep"></span>`+FILTERS.map(([k,l])=>`<button class="chip ${state.f.has(k)?"on":""}" data-f="${k}">${l}</button>`).join(""));
 }
 
 /* map: a baked OpenFreeMap pyramid. One rendering per zoom 11 to 15 (day + night), cut into 512px WebP chunks
@@ -656,28 +670,35 @@ function openRec(id){
   else if(e.approx)h+=`<div class="sh-src">Pin placed from the venue name.</div>`;
   openSheet(h+`<div style="height:20px"></div>`);
 }
-/* invite: pick when + how to ask, edit the words, send it to Messages. The link opens this page on the place. */
+/* invite: looks like the iMessage you're about to send. Pick when + how to ask, tap the bubble to edit, send.
+   The link rides along under the bubble as a preview card and opens this guide right on the place. */
 const VERB={eat:"try",nightlife:"grab a drink at",shop:"go to",holiday:"go to",music:"catch a show at",stage:"go to",art:"go to",outdoors:"go to",wellness:"book",stay:"check out"};
 const EMO={eat:"🍴",nightlife:"🍸",shop:"🛍️",holiday:"✨",music:"🎶",stage:"🎭",art:"🖼️",outdoors:"🌲",wellness:"🧖",stay:"🛎️"};
-function whenOpts(){const d=new Date(),wd=d.getDay(),o=[["tonight","tonight"],["tomorrow","tomorrow"]];
-  for(let k=2;k<7;k++){const x=new Date(d);x.setDate(d.getDate()+k);o.push([x.toLocaleString("en-US",{weekday:"long"}).toLowerCase(),"on "+x.toLocaleString("en-US",{weekday:"long"})])}
-  if(wd>=1&&wd<=4)o.splice(2,0,["this weekend","this weekend"]);o.push(["anytime",""]);return o}
-const OPENERS=[["with me","ask"],["who's in?","in"],["date night","date"],["girls' night","girls"]];
+function whenOpts(){const d=new Date(),wd=d.getDay(),o=[["tonight","🌙 tonight","tonight"],["tomorrow","☀️ tomorrow","tomorrow"]];
+  if(wd>=1&&wd<=4)o.push(["weekend","🎉 this weekend","this weekend"]);
+  for(let k=2;k<7;k++){const x=new Date(d);x.setDate(d.getDate()+k);const n=x.toLocaleString("en-US",{weekday:"long"});o.push([n.toLowerCase(),"📅 "+n.slice(0,3).toLowerCase(),"on "+n])}
+  o.push(["anytime","✨ anytime",""]);return o}
+const OPENERS=[["ask","💌 with me"],["in","🙋 who's in?"],["date","🌹 date night"],["girls","👯 girls' night"]];
 const inv={id:null,when:"tonight",op:"ask"};
-function invText(){const e=EVENTS[inv.id],w=(whenOpts().find(x=>x[0]===inv.when)||["",""])[1],W=w?" "+w:"",T=e.title;
+const firstLine=t=>{const m=(t||"").match(/^.{20,110}?[.!](\s|$)/);return (m?m[0]:short(t||"",100)).trim()};
+function invText(){const e=EVENTS[inv.id],w=(whenOpts().find(x=>x[0]===inv.when)||[])[2]||"",W=w?" "+w:"",T=e.title;
   const line={ask:`Want to ${VERB[e.cat]||"go to"} ${T} with me${W}?`,in:`Who's in for ${T}${W}?`,date:`Date night at ${T}${W}?`,girls:`Girls' night at ${T}${W}?`}[inv.op];
-  const why=e.rec?`${whoTxt(e)} ${e.by.length>1?"recommend":"recommends"} it.`:short(e.sub,120);
-  return `${line} ${EMO[e.cat]||"✨"}\n${why}\n${linkOf(e)}`}
-function syncInvite(){const t=$("#invTxt");if(!t)return;$("#invSms").href="sms:?&body="+encodeURIComponent(t.value)}
-function openInvite(id,keepText){
-  inv.id=id;const e=EVENTS[id],txt=keepText&&$("#invTxt")?$("#invTxt").value:invText();
-  const canShare=!!navigator.share&&!HOSTED;
-  openSheet(`<div class="sh-bd" style="padding-top:4px"><div class="wn">invite a friend</div><h2 style="font-size:30px">${esc(e.title)}</h2><div class="wh">${esc(whereTxt(e))}</div></div>
-  <div class="inv"><div class="k">when</div><div class="cr">${whenOpts().map(([k])=>`<button class="chip ${inv.when===k?"on":""}" data-iw="${k}">${k}</button>`).join("")}</div>
-  <div class="k">how you ask</div><div class="cr">${OPENERS.map(([l,k])=>`<button class="chip ${inv.op===k?"on":""}" data-io="${k}">${l}</button>`).join("")}</div>
-  <div class="k">your message</div><textarea id="invTxt" aria-label="Invite message">${esc(txt)}</textarea>
-  <p class="hint">The link opens this guide right on ${esc(e.title)}.${SHARE_BASE.includes("claude.ai")?" Friends can open it once the page is shared with \"anyone with the link\" (Share menu).":""}</p></div>
-  <div class="inv-acts"><a class="pri" id="invSms" href="#" target="_blank" rel="noopener">send in messages</a><div class="row2"><button data-icopy>copy invite</button>${canShare?`<button data-ishare>more…</button>`:`<a href="${linkOf(e)}" target="_blank" rel="noopener">open link ↗</a>`}</div></div><div style="height:20px"></div>`);
+  const why=e.rec?`${whoTxt(e)} ${e.by.length>1?"recommend":"recommends"} it ${EMO[e.cat]||"✨"}`:`${firstLine(e.sub)} ${EMO[e.cat]||"✨"}`;
+  return `${line}\n${why}`}
+const fullInvite=()=>`${$("#invTxt").value.trim()}\n${linkOf(EVENTS[inv.id])}`;
+function syncInvite(){const t=$("#invTxt");if(!t)return;t.style.height="auto";t.style.height=t.scrollHeight+"px";$("#invSms").href="sms:?&body="+encodeURIComponent(fullInvite())}
+function openInvite(id){
+  inv.id=id;const e=EVENTS[id],th=thumbE(e),canShare=!!navigator.share&&!HOSTED;
+  const row=(opts,cur,attr)=>`<div class="ir">${opts.map(o=>`<button class="ic ${cur===o[0]?"on":""}" ${attr}="${o[0]}">${o[1]}</button>`).join("")}</div>`;
+  openSheet(`<div class="ihd"><b>invite a friend</b><span>to ${esc(e.title)}</span></div>
+  <div class="phone"><div class="to"><span>To:</span> your favorite person</div>
+    <div class="thread"><div class="bub"><textarea id="invTxt" rows="2" aria-label="Your message">${esc(invText())}</textarea></div>
+    <a class="lcard" href="${linkOf(e)}" target="_blank" rel="noopener"><span class="li" style="${th?`background-image:url(${th})`:art(e.cat)}"></span><span class="lt"><b>${esc(e.title)}</b><i>denver this week · ${esc(whereTxt(e))}</i></span></a>
+    <div class="tap">tap the bubble to make it yours</div></div></div>
+  <div class="ik">when</div>${row(whenOpts(),inv.when,"data-iw")}
+  <div class="ik">the vibe</div>${row(OPENERS,inv.op,"data-io")}
+  <div class="inv-acts"><a class="pri" id="invSms" href="#" target="_blank" rel="noopener">${PLANE}send in Messages</a>
+    <div class="row2"><button data-icopy>copy invite</button>${canShare?`<button data-ishare>share…</button>`:`<a href="${linkOf(e)}" target="_blank" rel="noopener">preview link</a>`}</div></div><div style="height:22px"></div>`);
   syncInvite();
 }
 document.addEventListener("input",ev=>{if(ev.target.id==="invTxt")syncInvite()});
@@ -721,15 +742,15 @@ document.addEventListener("click",ev=>{
   const t=ev.target.closest("button");if(!t)return;const d=t.dataset;
   if(d.iw){inv.when=d.iw;return openInvite(inv.id)}
   if(d.io){inv.op=d.io;return openInvite(inv.id)}
-  if(d.icopy!==undefined){const v=$("#invTxt").value;const sel=()=>{$("#invTxt").select();toast("selected, copy it")};try{navigator.clipboard.writeText(v).then(()=>toast("invite copied"),sel)}catch(_){sel()}return}
-  if(d.ishare!==undefined){const v=$("#invTxt").value;navigator.share({text:v}).catch(()=>{});return}
+  if(d.icopy!==undefined){const v=fullInvite();const sel=()=>{$("#invTxt").select();toast("selected, copy it")};try{navigator.clipboard.writeText(v).then(()=>toast("invite copied"),sel)}catch(_){sel()}return}
+  if(d.ishare!==undefined){navigator.share({text:$("#invTxt").value.trim(),url:linkOf(EVENTS[inv.id])}).catch(()=>{});return}
   if(t.id==="tg")return setTheme(state.theme==="day"?"night":"day");
   if(t.id==="fab"){if(map)map.flyTo([39.737,-104.978],12.25,{duration:.7});return}
   if(d.close!==undefined)closeSheet();
   else if(d.d!==undefined){state.day=d.d;state.active=null;$("#scr").scrollTo({top:0});render(true)}
   else if(d.f){state.f.has(d.f)?state.f.delete(d.f):state.f.add(d.f);state.active=null;render(true)}
   else if(d.who!==undefined){state.who=d.who||null;state.active=null;render(true)}
-  else if(d.l){state.layer=d.l;state.day="all";state.who=null;state.active=null;render(true)}
+  else if(d.l){state.layer=d.l;state.day="all";state.who=null;state.cat=null;state.f.clear();state.active=null;render(true)}
   else if(d.c){state.cat=state.cat===d.c?null:d.c;state.active=null;render(true)}
   else if(d.post)openPost(d.post);
   else if(d.openEv!==undefined)openEvent(+d.openEv);
