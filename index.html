@@ -873,7 +873,7 @@ const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffe
 const T5_LIVE="https://juliabenable.github.io/denver-onboarding-study/prototype9/";
 function renderTop5(){$("#count").textContent="your top 5";$("#scr").innerHTML="";
   if(!$("#t5f")){const f=document.createElement("iframe");f.id="t5f";f.title="Your top 5";f.setAttribute("allow","clipboard-write; web-share");
-    f.src=/\.github\.io$/.test(location.hostname)?T5_LIVE:"top5.html";$("#app").appendChild(f)}}
+    f.src=/\.github\.io$/.test(location.hostname)?T5_LIVE+"?v="+Date.now():"top5.html";$("#app").appendChild(f)}}
 function renderAsk(){$("#count").textContent="ask benny";
   if(!chat.started){chat.started=true;
     const day=ALLD[0],n=Object.values(POSTS).filter(p=>p.date===day&&p.kind!=="rec").length;
