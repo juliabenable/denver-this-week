@@ -107,6 +107,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .top{position:absolute;left:0;right:0;top:0;z-index:20;padding:max(env(safe-area-inset-top),14px) 18px 22px;background:var(--head)}
 @media (min-width:600px) and (min-height:860px){.top{padding-top:50px}}
 .ttl{display:flex;align-items:flex-end;gap:10px}
+#t5f{display:none;position:absolute;left:0;right:0;top:64px;bottom:88px;width:100%;height:calc(100% - 152px);border:0;background:#fff;z-index:20}
+.ph[data-mode=top5] #t5f{display:block}
 .ph[data-mode=top5] .days,.ph[data-mode=top5] .chips{display:none}
 .ph[data-mode=top5] .scr{padding-top:92px}
 .t5{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:70px 32px}
@@ -868,8 +870,10 @@ function drawChat(scroll){
   const sc=$("#scr");sc.innerHTML=h;if(scroll)requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:"smooth"}));
 }
 const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffee near Cherry Creek",()=>Q(1)),pill("🌹 date night this weekend",()=>Q(2))]});
-function renderTop5(){$("#count").textContent="your top 5";
-  $("#scr").innerHTML=`<div class="t5"><div class="t5n">5</div><h3>your top 5</h3><p>pick the five Denver places you'd send a friend to first. coming soon.</p></div>`}
+const T5_LIVE="https://juliabenable.github.io/denver-onboarding-study/prototype9/";
+function renderTop5(){$("#count").textContent="your top 5";$("#scr").innerHTML="";
+  if(!$("#t5f")){const f=document.createElement("iframe");f.id="t5f";f.title="Your top 5";f.setAttribute("allow","clipboard-write; web-share");
+    f.src=/\.github\.io$/.test(location.hostname)?T5_LIVE:"top5.html";$("#app").appendChild(f)}}
 function renderAsk(){$("#count").textContent="ask benny";
   if(!chat.started){chat.started=true;
     const day=ALLD[0],n=Object.values(POSTS).filter(p=>p.date===day&&p.kind!=="rec").length;
