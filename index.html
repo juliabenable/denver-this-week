@@ -107,7 +107,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .top{position:absolute;left:0;right:0;top:0;z-index:20;padding:max(env(safe-area-inset-top),14px) 18px 22px;background:var(--head)}
 @media (min-width:600px) and (min-height:860px){.top{padding-top:50px}}
 .ttl{display:flex;align-items:flex-end;gap:10px}
-.tg{display:none!important}
+.tg{display:none!important}.ttl .dates{display:none!important}
 .wlink{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 11px 6px 12px;border-radius:99px;background:var(--surface);box-shadow:0 0 0 1px var(--line,rgba(0,0,0,.08));font:600 12.5px/1 var(--sans);color:var(--ink);text-decoration:none}.wlink svg{width:11px;height:11px;opacity:.6}
 .bmark{width:34px;height:34px;flex:none;align-self:center;margin-right:2px}
 .brand{display:flex;align-items:center;gap:8px;margin:0 0 9px}
@@ -658,8 +658,8 @@ function flyTo(e){
   const to=map.unproject(p,z),c=map.getCenter(),pc=map.latLngToContainerPoint(to),sz=map.getSize();
   // a neighbor on screen (or close to it) at the same zoom: glide over instead of the fly-out-and-back arc
   const near=Math.abs(z-map.getZoom())<.3&&pc.x>-sz.x*1.2&&pc.x<sz.x*2.2&&pc.y>-sz.y*1.2&&pc.y<sz.y*2.2;
-  if(near)map.panTo(to,{animate:true,duration:.85,easeLinearity:.12,noMoveStart:true});
-  else map.flyTo(to,z,{duration:1.05,easeLinearity:.2});
+  if(near)map.panTo(to,{animate:true,duration:.7,easeLinearity:.15,noMoveStart:true});
+  else map.flyTo(to,z,{duration:.82,easeLinearity:.2});
 }
 
 /* deck */
