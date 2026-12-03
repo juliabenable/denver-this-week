@@ -107,6 +107,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .top{position:absolute;left:0;right:0;top:0;z-index:20;padding:max(env(safe-area-inset-top),14px) 18px 22px;background:var(--head)}
 @media (min-width:600px) and (min-height:860px){.top{padding-top:50px}}
 .ttl{display:flex;align-items:flex-end;gap:10px}
+.ph[data-mode=top5] .days,.ph[data-mode=top5] .chips{display:none}
+.ph[data-mode=top5] .scr{padding-top:92px}
+.t5{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:70px 32px}
+.t5n{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font:900 46px/1 var(--sans);color:#fff;background:linear-gradient(135deg,#ffb36b,#ff7eb3 50%,#9f96f7);box-shadow:0 12px 26px rgba(159,150,247,.35);margin-bottom:8px}
+.t5 h3{font:italic 400 32px/1 "Instrument Serif",serif;margin:0}.t5 p{margin:0;color:var(--mute);font-size:14px;max-width:260px;line-height:1.45}
 .tg{display:none!important}.ttl .dates{display:none!important}
 .wlink{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 11px 6px 12px;border-radius:99px;background:var(--surface);box-shadow:0 0 0 1px var(--line,rgba(0,0,0,.08));font:600 12.5px/1 var(--sans);color:var(--ink);text-decoration:none}.wlink svg{width:11px;height:11px;opacity:.6}
 .bmark{width:34px;height:34px;flex:none;align-self:center;margin-right:2px}
@@ -379,6 +384,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
     <button class="tab on" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>map</button>
     <button class="tab" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>list</button>
     <button class="tab" data-tab="saved"><span class="bdg" id="bdg">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>saved</button>
+    <button class="tab" data-tab="top5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M14.2 7.5H10l-.6 4.3c.7-.5 1.5-.8 2.4-.8 1.6 0 2.8 1.1 2.8 2.7S13.4 16.5 11.7 16.5c-1.2 0-2.2-.6-2.6-1.6"/></svg>top 5</button>
     <button class="tab" data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9L12 3.5Z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z"/></svg>ask</button>
   </nav>
   <div class="ask-bar" id="askBar"><form id="askForm"><input id="askIn" autocomplete="off" placeholder="message Benny…" aria-label="Ask a question"><button aria-label="Send">↑</button></form></div>
@@ -862,6 +868,8 @@ function drawChat(scroll){
   const sc=$("#scr");sc.innerHTML=h;if(scroll)requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:"smooth"}));
 }
 const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffee near Cherry Creek",()=>Q(1)),pill("🌹 date night this weekend",()=>Q(2))]});
+function renderTop5(){$("#count").textContent="your top 5";
+  $("#scr").innerHTML=`<div class="t5"><div class="t5n">5</div><h3>your top 5</h3><p>pick the five Denver places you'd send a friend to first. coming soon.</p></div>`}
 function renderAsk(){$("#count").textContent="ask benny";
   if(!chat.started){chat.started=true;
     const day=ALLD[0],n=Object.values(POSTS).filter(p=>p.date===day&&p.kind!=="rec").length;
@@ -917,7 +925,7 @@ function render(fit){
   renderHeader();
   const c=state.saved.size;$("#bdg").textContent=c;$("#bdg").classList.toggle("show",c>0);
   if(state.mode==="map"){renderDeck();renderMap(fit);if(state.active!=null)requestAnimationFrame(()=>scrollDeckTo(state.active,false))}
-  else if(state.mode==="saved")renderSaved(); else if(state.mode==="ask")renderAsk(); else renderList();
+  else if(state.mode==="saved")renderSaved(); else if(state.mode==="ask")renderAsk(); else if(state.mode==="top5")renderTop5(); else renderList();
 }
 function setTheme(t){state.theme=t;$("#app").dataset.theme=t;store("dtw-theme",t);setBase();render(false)}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1600)}
@@ -948,7 +956,7 @@ document.addEventListener("click",ev=>{
   else if(d.openEv!==undefined)openEvent(+d.openEv);
   else if(d.open!==undefined){const id=+d.open;if(state.mode==="map"&&state.active!==id)select(id,true,true);else openEvent(id)}
   else if(d.send!==undefined){const e=EVENTS[+d.send],u=e.link||(e.lat?dirOf(e):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+" Denver CO")}`);const copy=()=>{try{navigator.clipboard.writeText(u).then(()=>toast("link copied"),()=>toast(u))}catch(_){toast(u)}};if(navigator.share&&!HOSTED)navigator.share({title:e.title,url:u}).catch(copy);else copy()}
-  else if(d.tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));$("#scr").scrollTop=0;state.mode=d.tab;$("#app").dataset.mode=d.tab==="map"?"map":d.tab==="ask"?"ask":"list";
+  else if(d.tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));$("#scr").scrollTop=0;state.mode=d.tab;$("#app").dataset.mode=d.tab==="map"?"map":d.tab==="ask"?"ask":d.tab==="top5"?"top5":"list";
     render(false);if(d.tab==="map"&&map)setTimeout(()=>map.invalidateSize(),50)}
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeSheet();if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-save]")){ev.preventDefault();ev.target.click()}});
