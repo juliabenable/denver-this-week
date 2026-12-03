@@ -106,7 +106,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 /* header */
 .top{position:absolute;left:0;right:0;top:0;z-index:20;padding:max(env(safe-area-inset-top),14px) 18px 22px;background:var(--head)}
 @media (min-width:600px) and (min-height:860px){.top{padding-top:50px}}
-.ttl{display:flex;align-items:flex-end;gap:10px}
+.ttl{display:flex;align-items:baseline;gap:8px}
 #t5f{display:none;position:absolute;left:0;right:0;top:64px;bottom:88px;width:100%;height:calc(100% - 152px);border:0;background:#fff;z-index:20}
 .ph[data-mode=top5] #t5f{display:block}
 .ph[data-mode=top5] .days,.ph[data-mode=top5] .chips{display:none}
@@ -123,7 +123,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .mark{font:900 37px/.9 var(--sans);letter-spacing:-.06em}
 .ph[data-theme=day] .mark{color:var(--ink)}
 .ph[data-theme=night] .mark{font-family:"Arial Black",var(--sans);background:linear-gradient(180deg,#fff 0%,#d9dde3 18%,#7c8591 38%,#f8fbff 50%,#5b6470 62%,#c9ced6 80%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a3f4a) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-.tw{font:italic 400 23px/1 var(--serif);padding-bottom:2px;white-space:nowrap}
+.tw{font:italic 400 33px/.9 var(--serif);letter-spacing:-.01em;padding-bottom:0;white-space:nowrap}
 .dates{margin-left:auto;text-align:right;font-size:11.5px;color:var(--mute);line-height:1.35;padding-bottom:6px}
 .dates b{display:block;color:var(--ink);font-weight:600}.dates b,.dates span{white-space:nowrap}
 .tg{align-self:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--chip);display:grid;place-items:center;margin-left:6px;flex:none}
@@ -873,7 +873,11 @@ const MENU=()=>({pills:[pill("🌙 what's on tonight?",()=>Q(0)),pill("☕ coffe
 const T5_LIVE="https://juliabenable.github.io/denver-onboarding-study/prototype9/";
 function renderTop5(){$("#count").textContent="your top 5";$("#scr").innerHTML="";
   if(!$("#t5f")){const f=document.createElement("iframe");f.id="t5f";f.title="Your top 5";f.setAttribute("allow","clipboard-write; web-share");
-    f.src=/\.github\.io$/.test(location.hostname)?T5_LIVE+"?v="+Date.now():"top5.html";$("#app").appendChild(f)}}
+    f.src=/\.github\.io$/.test(location.hostname)?T5_LIVE+"?v="+Date.now():"top5.html";$("#app").appendChild(f);addEventListener("resize",fitT5)}
+  requestAnimationFrame(fitT5)}
+function fitT5(){const f=$("#t5f");if(!f)return;const a=$("#app").getBoundingClientRect(),h=$("header.top"),t=$(".tabs");
+  const top=Math.round(h.querySelector(".ttl").getBoundingClientRect().bottom-a.top+10),bot=Math.round(a.bottom-t.getBoundingClientRect().top+10);
+  f.style.top=top+"px";f.style.height=Math.max(200,a.height-top-bot)+"px"}
 function renderAsk(){$("#count").textContent="ask benny";
   if(!chat.started){chat.started=true;
     const day=ALLD[0],n=Object.values(POSTS).filter(p=>p.date===day&&p.kind!=="rec").length;
