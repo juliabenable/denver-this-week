@@ -9,3 +9,7 @@
 !basemap/
 !basemap/tiles/
 !basemap/tiles/*.webp
+!v1/
+!v1/index.html
+!v1/c/
+!v1/c/*.jpg
