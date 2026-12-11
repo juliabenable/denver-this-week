@@ -51,13 +51,27 @@ a{color:inherit}
 <main class="wrap">
 
 <header>
-  <p class="eyebrow">Denver map · handoff for Logan · Dec 11</p>
+  <p class="eyebrow">Denver map · handoff for Logan · updated after our Dec 11 call</p>
   <h1>What we need <em>scraped</em> for the Denver map</h1>
   <p class="lede">Your part is getting things in. Olivia and I pick what shows, in a weekly review, so you don’t need to rank anything or build any screens. Below is what to pull, what each item needs, and the format that drops straight into our review.</p>
   <p class="meta">See it working: <a href="https://juliabenable.github.io/denver-this-week/v2/">the map (v2)</a>, built from last week’s 588 posts. Everything marked <span class="hand">by hand</span> below is something I filled in myself for those 22 items.</p>
 </header>
 
-<div class="legend"><span><span class="tag ok">Agreed</span>Dec 8 call, Julia + Olivia + Tony</span><span><span class="tag pr">Proposed</span>Julia, open to change</span><span><span class="tag op">Open</span>needs your call</span></div>
+<div class="legend"><span><span class="tag ok">Agreed</span>Dec 8 call (Julia, Olivia, Tony) or Dec 11 call (Julia, Logan)</span><span><span class="tag pr">Proposed</span>Julia, open to change</span><span><span class="tag op">Open</span>needs your call</span></div>
+
+<section class="box" style="border-color:var(--accent)">
+  <h3>From our call, Dec 11</h3>
+  <ul>
+    <li><b>What you already have:</b> about 7,000 to 8,000 Denver accounts on Instagram and TikTok (graph and location tags), roughly half of Denver. No post-level content yet. <span class="tag ok">Agreed</span></li>
+    <li><b>First pass = creators only:</b> a deep scrape of the 19 ambassadors plus about 100 more creators an AI picks for posting regular, good Denver content. 100 good creators filling the map with about 1,000 posts is already an MVP. <span class="tag ok">Agreed</span></li>
+    <li><b>Then:</b> the public Denver accounts, then event sites. You’ll check how hard the event sites block scraping. <span class="tag ok">Agreed</span></li>
+    <li><b>AI groups posts about the same thing</b> (deduplication). <span class="tag ok">Agreed</span></li>
+    <li><b>Also pull Denver Benable recs,</b> so we can see what we have. How we judge quality is still open. <span class="tag ok">Agreed</span> to pull, <span class="tag op">Open</span> on quality.</li>
+    <li><b>Curation lives in Dashboard:</b> Olivia and I remove or add items and flag creators whose content isn’t good enough, and that feeds back into your scrape. <span class="tag ok">Agreed</span> in principle, <span class="tag op">Open</span> on how.</li>
+    <li><b>Go naive first:</b> pull a lot, look at it, then refine the fields and the curation. <span class="tag ok">Agreed</span></li>
+    <li><b>Timing:</b> your first pass by Monday Dec 14. The map goes live around Thursday Dec 17 or Friday Dec 18, not on Monday when the creator program kicks off. I’m checking that date with Tony. <span class="tag ok">Agreed</span> for your pass, <span class="tag op">Open</span> on launch.</li>
+  </ul>
+</section>
 
 <section class="box">
   <h3>What we agreed on Dec 8</h3>
@@ -69,13 +83,13 @@ a{color:inherit}
 </section>
 
 <section class="sec">
-  <h2><span class="num">1</span>Where to pull from, weekly</h2>
+  <h2><span class="num">1</span>Where to pull from, in this order</h2>
   <div class="box"><ul>
-    <li><b>Instagram and TikTok posts from Denver creators:</b> the 19 ambassadors plus everyone we invited. <span class="tag pr">Proposed</span></li>
-    <li><b>Public Denver accounts that post what’s on:</b> Visit Denver, Denver Center, venues, markets, and Benable for Business accounts. These are where most dated events come from. <span class="tag ok">Agreed</span></li>
-    <li><b>Event sites:</b> Eventbrite, plus concerts and sports (AXS, Ticketmaster). <span class="tag pr">Proposed</span> Olivia asked for these on the call.</li>
-    <li><b>Any post that tags @benable</b> in Denver. <span class="tag pr">Proposed</span></li>
-    <li><b>Later, not now:</b> Benable recs from Denver creators’ lists, shown as dots on the map. That comes from our database, not scraping. <span class="tag ok">Agreed</span> as the next layer.</li>
+    <li><b>First: creators’ Instagram and TikTok posts.</b> A deep scrape of the 19 ambassadors, plus about 100 creators an AI picks for regular Denver content, chosen from your 7,000 to 8,000. <span class="tag ok">Agreed</span></li>
+    <li><b>First, too: Denver Benable recs</b> from our database (place, address, who recommended it, their list, their note). The map already shows them as dots: see “★ Benable recs” on <a href="https://juliabenable.github.io/denver-this-week/v2/">v2</a>. <span class="tag ok">Agreed</span></li>
+    <li><b>Next: public Denver accounts that post what’s on:</b> Visit Denver, Denver Center, venues, markets, Benable for Business accounts. Most dated events come from these. <span class="tag ok">Agreed</span></li>
+    <li><b>Next: event sites:</b> Eventbrite, the 5 to 10 main concert venues, sports if possible (AXS, Ticketmaster), and art museum events. Depends on how hard they block. <span class="tag ok">Agreed</span></li>
+    <li><b>Later: any post that tags @benable</b> in Denver. <span class="tag pr">Proposed</span></li>
   </ul></div>
 </section>
 
@@ -108,15 +122,16 @@ a{color:inherit}
     <tr><td>line</td><td>One sentence on what it is</td><td class="hand">by hand</td></tr>
     <tr><td>link</td><td>Website or tickets, if any</td><td class="hand">by hand</td></tr>
   </table></div>
-  <p style="font-size:13px;color:var(--mute)"><span class="tag pr">Proposed</span> all fields. <span class="tag op">Open</span> whether this runs on your side or as a Claude step after your drop. Your call.</p>
+  <p style="font-size:13px;color:var(--mute)"><span class="tag ok">Agreed</span> grouping posts about the same thing. <span class="tag pr">Proposed</span> the other fields. <span class="tag op">Open</span> which of these run on your side; we’ll see after the first pass.</p>
+  <p style="font-size:14px;color:var(--ink2)">For what each category means: restaurants and shops can use older posts, since they’re always there. Holiday, music, night out and art need dates, so those are the ones where start and end matter most.</p>
 </section>
 
 <section class="sec">
   <h2><span class="num">4</span>The handoff</h2>
   <div class="box"><ul>
-    <li><b>Once a week, by Monday morning,</b> before Olivia and I review. <span class="tag pr">Proposed</span></li>
+    <li><b>Once a week, by Monday morning,</b> before Olivia and I review. No live feed needed for the MVP. Once the first run works, keeping it weekly should be easy. <span class="tag ok">Agreed</span></li>
     <li><b>Drop anything that’s already over.</b> <span class="tag pr">Proposed</span></li>
-    <li><b>One JSON item per event or place,</b> in the format below. It loads straight into our swipe review (keep / cut / star) and then onto the map. A JSON file, a sheet or a table we can read all work. <span class="tag op">Open</span> where it lands.</li>
+    <li><b>One item per event or place,</b> in the format below, landing somewhere Dashboard can show it so Olivia and I can review: keep, cut, star, and “not this creator”. <span class="tag ok">Agreed</span> Dashboard, <span class="tag op">Open</span> the exact format. A JSON file or a table both work for us.</li>
   </ul></div>
   <p style="font-size:14px;color:var(--ink2)">One item from last week’s map. Title, end date, location, category, line, link, post count and the post are real. The start date, address, cover path and post stats are made up to show the shape. The commented line at the end is ours, added during review, so leave it out.</p>
 <pre>{
@@ -147,12 +162,15 @@ a{color:inherit}
 </section>
 
 <section class="ask">
-  <h2>What I’d love your take on</h2>
+  <h2>Still open after the call</h2>
   <ul>
-    <li>Which of the sources in step 1 you can pull with what you already have, and which are new work.</li>
-    <li>Whether the AI step (grouping, dates, places) fits in your pipeline, or whether you’d rather drop raw posts and we run that part.</li>
-    <li>What’s realistic for a first weekly drop, given Concierge and matching come first.</li>
+    <li>Which 100 creators: what the AI uses to pick them (posts about Denver, how often, quality).</li>
+    <li>Benable recs: how we judge which ones are good enough for the map.</li>
+    <li>Event sites: which ones let us in.</li>
+    <li>Fields: what’s missing once we see the first pass.</li>
+    <li>Curation in Dashboard: how Olivia’s and my keep / cut feeds back into the next scrape.</li>
   </ul>
+  <p style="margin-top:12px;opacity:.8;font-size:14px">First pass by Monday Dec 14. Send it whatever shape it comes out in, and we’ll refine it together.</p>
 </section>
 
 </main>
