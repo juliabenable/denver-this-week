@@ -93,7 +93,7 @@ header p{color:#55534e;font-size:15px;line-height:1.5;max-width:720px;margin-top
 </style></head>
 <body>
 <header>
-<h1>The full card, five ways</h1>
+<h1>The full card, five ways</h1><p><b>All five are built into v2.</b> B is the default. Switch styles beside the phone on a laptop, or use the links under each card.</p>
 <p>Same card, same content. Today it mixes 4 type styles, 4 text colors and 2 pill styles in a small space, and the "Posted by" pill holds a sentence. Each option keeps the photos and Save and changes how the text around them is set. The round faces use post photos until we have creators' profile pictures.</p>
 </header>
 <div class="grid" id="g"></div>
@@ -128,6 +128,6 @@ const O=[
   b:`<div class="top">${cred}</div>${shots(0)}<h4>Blossoms of Light</h4><p class="sub"><span class="d"></span><b>On now, evenings</b> · Cheesman Park</p><p class="line">${LINE}</p>${end}`,
   t:`<b>Who posted it, on top.</b> Leads with the faces like a story row, then photos, title, one fact line. Fits "what Denver creators post", but pushes the title down.`}
 ];
-document.getElementById("g").innerHTML=O.map(o=>`<section class="opt"><h3>${o.n}</h3><h2>${o.h}</h2><div class="ph"><div class="sheet ${o.k}">${head}${o.b}</div></div><div class="notes">${o.t}</div></section>`).join("");
+document.getElementById("g").innerHTML=O.map(o=>`<section class="opt"><h3>${o.n}</h3><h2>${o.h}</h2><div class="ph"><div class="sheet ${o.k}">${head}${o.b}</div></div><div class="notes">${o.t}<br><a href="../?t=${o.k==="o0"?"0":o.k[1].toLowerCase()}" style="color:#161616;font-weight:700">Open in v2 ↗</a></div></section>`).join("");
 </script>
 </body></html>
