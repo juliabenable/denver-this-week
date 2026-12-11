@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Denver Map: What We Need Scraped</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#faf9f6;--card:#fff;--ink:#16141c;--ink2:#3b3843;--mute:#6d6a76;--line:#e6e3de;--weak:#f3f2ef;--ok:#15803d;--okw:#e7f5ec;--pr:#7a5cfa;--prw:#efebff;--op:#b45309;--opw:#fdf1e2;--accent:#ff3d97;--sans:Inter,system-ui,-apple-system,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#121116;--card:#1b1a21;--ink:#f3f2f6;--ink2:#d5d3db;--mute:#9b98a5;--line:#2d2b34;--weak:#24222b;--ok:#6fd3a0;--okw:#16302a;--pr:#a491ff;--prw:#2a2442;--op:#f5b56a;--opw:#3a2a16}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding:40px 16px 80px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+h1{font:400 46px/1.02 var(--serif);letter-spacing:-.01em;margin:6px 0 10px;text-wrap:balance}
+h1 em{color:var(--accent)}
+h2{font:400 30px/1.1 var(--serif);margin:0 0 4px}
+h3{font-size:15px;font-weight:700;margin:0}
+p{margin:0}
+.lede{font-size:17px;color:var(--ink2);max-width:640px}
+.meta{font-size:13px;color:var(--mute);margin-top:12px}
+.meta a{color:var(--ink);font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.sec{display:flex;flex-direction:column;gap:14px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;margin-right:8px;vertical-align:4px}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+li::marker{color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.ok{background:var(--okw);color:var(--ok)}.tag.pr{background:var(--prw);color:var(--pr)}.tag.op{background:var(--opw);color:var(--op)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend .tag{margin:0 4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.tbl{overflow-x:auto;margin:0 -4px}
+.hand{color:var(--op);font-weight:600}
+pre{margin:0;background:var(--weak);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--ink2)}
+.hl{border-left:3px solid var(--accent);padding-left:14px;color:var(--ink2)}
+.ask{background:var(--ink);color:var(--bg);border-radius:18px;padding:20px 22px}
+.ask h2{color:var(--bg)}
+.ask ul{margin-top:8px}
+.ask li::marker{color:inherit}
+a{color:inherit}
+@media (max-width:560px){h1{font-size:38px}.box{padding:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <p class="eyebrow">Denver map · handoff for Logan · Dec 11</p>
+  <h1>What we need <em>scraped</em> for the Denver map</h1>
+  <p class="lede">Your part is getting things in. Olivia and I pick what shows, in a weekly review, so you don’t need to rank anything or build any screens. Below is what to pull, what each item needs, and the format that drops straight into our review.</p>
+  <p class="meta">See it working: <a href="https://juliabenable.github.io/denver-this-week/v2/">the map (v2)</a>, built from last week’s 588 posts. Everything marked <span class="hand">by hand</span> below is something I filled in myself for those 22 items.</p>
+</header>
+
+<div class="legend"><span><span class="tag ok">Agreed</span>Dec 8 call, Julia + Olivia + Tony</span><span><span class="tag pr">Proposed</span>Julia, open to change</span><span><span class="tag op">Open</span>needs your call</span></div>
+
+<section class="box">
+  <h3>What we agreed on Dec 8</h3>
+  <ul>
+    <li>You and Nisarg help on scraping and ingestion only. What shows up is hand-picked by Olivia and me. <span class="tag ok">Agreed</span></li>
+    <li>This is not your top priority in Q1: Concierge and matching come first. So we want the smallest pipeline that works. <span class="tag ok">Agreed</span></li>
+    <li>The map shows what’s coming up in Denver: tap an item, see the minimum, save it. Benable recs as dots come next. <span class="tag ok">Agreed</span></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2><span class="num">1</span>Where to pull from, weekly</h2>
+  <div class="box"><ul>
+    <li><b>Instagram and TikTok posts from Denver creators:</b> the 19 ambassadors plus everyone we invited. <span class="tag pr">Proposed</span></li>
+    <li><b>Public Denver accounts that post what’s on:</b> Visit Denver, Denver Center, venues, markets, and Benable for Business accounts. These are where most dated events come from. <span class="tag ok">Agreed</span></li>
+    <li><b>Event sites:</b> Eventbrite, plus concerts and sports (AXS, Ticketmaster). <span class="tag pr">Proposed</span> Olivia asked for these on the call.</li>
+    <li><b>Any post that tags @benable</b> in Denver. <span class="tag pr">Proposed</span></li>
+    <li><b>Later, not now:</b> Benable recs from Denver creators’ lists, shown as dots on the map. That comes from our database, not scraping. <span class="tag ok">Agreed</span> as the next layer.</li>
+  </ul></div>
+</section>
+
+<section class="sec">
+  <h2><span class="num">2</span>What we need from each post</h2>
+  <div class="box tbl"><table>
+    <tr><th>Field</th><th>What</th><th>Why</th></tr>
+    <tr><td>url, platform, handle</td><td>Link to the post, Instagram or TikTok, the account</td><td>The card links out to the post</td></tr>
+    <tr><td>posted_at</td><td>When it went up</td><td>Freshness, and dates like “this Saturday”</td></tr>
+    <tr><td>caption</td><td>Full caption</td><td>Names, dates, addresses</td></tr>
+    <tr><td>screen_text</td><td>On-screen text or transcript</td><td>Most dates live here (“Dec 4 to 7 at…”)</td></tr>
+    <tr><td>cover</td><td>A saved copy of the cover image, not a hotlink</td><td>It’s the pin and the card photo</td></tr>
+    <tr><td>views, likes, comments</td><td>Plus how fast they grow week to week</td><td>So we spot fast risers, not only big accounts. Your TikTok comment-challenge work came up for this.</td></tr>
+  </table></div>
+  <p class="sm" style="font-size:13px;color:var(--mute)"><span class="tag pr">Proposed</span> all fields.</p>
+</section>
+
+<section class="sec">
+  <h2><span class="num">3</span>What AI has to work out</h2>
+  <p class="hl">This is the expensive part. For v1 I did all of it <span class="hand">by hand</span>, and the dates took the longest.</p>
+  <div class="box tbl"><table>
+    <tr><th>Field</th><th>What</th><th>v1</th></tr>
+    <tr><td>is_denver</td><td>Is this post about something in Denver?</td><td class="hand">by hand</td></tr>
+    <tr><td>group</td><td>Which posts are about the same thing. 25 posts became one Christkindlmarket card.</td><td class="hand">by hand</td></tr>
+    <tr><td>title</td><td>The event or place name</td><td class="hand">by hand</td></tr>
+    <tr><td>kind</td><td><code>one_day</code>, <code>run</code> (until a date) or <code>open</code> (a place, any day)</td><td class="hand">by hand</td></tr>
+    <tr><td>start, end, when</td><td>First and last day, plus plain words: “Until Dec 23”, “Sat Dec 12, 7pm”</td><td class="hand">by hand</td></tr>
+    <tr><td>address, lat, lon, hood</td><td>Where it is, on the map, and the neighborhood</td><td class="hand">by hand</td></tr>
+    <tr><td>cat</td><td>holiday, music, eat, shop, art, nightlife, sports, outdoors…</td><td>from posts</td></tr>
+    <tr><td>line</td><td>One sentence on what it is</td><td class="hand">by hand</td></tr>
+    <tr><td>link</td><td>Website or tickets, if any</td><td class="hand">by hand</td></tr>
+  </table></div>
+  <p style="font-size:13px;color:var(--mute)"><span class="tag pr">Proposed</span> all fields. <span class="tag op">Open</span> whether this runs on your side or as a Claude step after your drop. Your call.</p>
+</section>
+
+<section class="sec">
+  <h2><span class="num">4</span>The handoff</h2>
+  <div class="box"><ul>
+    <li><b>Once a week, by Monday morning,</b> before Olivia and I review. <span class="tag pr">Proposed</span></li>
+    <li><b>Drop anything that’s already over.</b> <span class="tag pr">Proposed</span></li>
+    <li><b>One JSON item per event or place,</b> in the format below. It loads straight into our swipe review (keep / cut / star) and then onto the map. A JSON file, a sheet or a table we can read all work. <span class="tag op">Open</span> where it lands.</li>
+  </ul></div>
+  <p style="font-size:14px;color:var(--ink2)">One item from last week’s map. Title, end date, location, category, line, link, post count and the post are real. The start date, address, cover path and post stats are made up to show the shape. The commented line at the end is ours, added during review, so leave it out.</p>
+<pre>{
+  "id": "denver-christkindlmarket",
+  "title": "Denver Christkindlmarket",
+  "kind": "run",
+  "start": "2026-11-20",
+  "end": "2026-12-23",
+  "when": "Until Dec 23",
+  "address": "Tivoli Quad, 900 Auraria Pkwy",
+  "hood": "Auraria",
+  "lat": 39.74508,
+  "lon": -105.00533,
+  "cat": "holiday",
+  "line": "German holiday market: mulled wine, ornaments, bratwurst.",
+  "link": "https://www.denverchristkindlmarket.com/",
+  "n": 25,
+  "posts": [
+    { "url": "https://www.tiktok.com/@cruzecitta/video/7714756453688659214",
+      "platform": "tiktok", "handle": "@cruzecitta",
+      "posted_at": "2026-12-03", "cover": "covers/7714756453688659214.jpg",
+      "views": 18400, "likes": 912, "comments": 41 }
+  ],
+  "week": "2026-12-07"
+
+  // ours, added in review: "status": "keep" | "top" | "cut", "by", "at"
+}</pre>
+</section>
+
+<section class="ask">
+  <h2>What I’d love your take on</h2>
+  <ul>
+    <li>Which of the sources in step 1 you can pull with what you already have, and which are new work.</li>
+    <li>Whether the AI step (grouping, dates, places) fits in your pipeline, or whether you’d rather drop raw posts and we run that part.</li>
+    <li>What’s realistic for a first weekly drop, given Concierge and matching come first.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
