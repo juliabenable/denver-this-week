@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Type Options</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--sans:Inter,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--story:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);
+--ink:#16141c;--ink2:#3b3843;--mute:#6d6a76;--line:#e6e3de;--s2:#f3f2ef;--accent:#ff3d97;--c1:#ff6b6b;--c2:#ffc371;--cat:#e0533a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#e7e5e0;color:var(--ink);-webkit-font-smoothing:antialiased;padding:40px 16px 80px}
+header{max-width:1240px;margin:0 auto 30px}
+header h1{font:400 44px/1 var(--serif)}
+header p{color:#55534e;font-size:15px;line-height:1.5;max-width:720px;margin-top:10px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(372px,1fr));gap:40px 28px}
+.opt>h3{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#55534e;margin-bottom:4px}
+.opt>h2{font:400 28px/1.05 var(--serif);margin-bottom:12px}
+.notes{margin-top:14px;font-size:13.5px;line-height:1.5;color:#55534e}
+.notes b{color:var(--ink)}
+.notes ul{margin:6px 0 0 18px}
+/* phone piece: map peeking, then the sheet */
+.ph{width:372px;max-width:100%;border-radius:34px;overflow:hidden;background:#cfe3d6 url(../c/blossoms-of-light-1.jpg) center/cover;box-shadow:0 18px 40px rgba(22,20,28,.18);padding-top:46px}
+.sheet{position:relative;background:#fff;border-radius:26px 26px 0 0;padding:8px 18px 18px;box-shadow:0 -6px 28px rgba(0,0,0,.18)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.shots{display:flex;gap:8px;margin:0 -18px;padding:0 18px 2px;overflow:hidden}
+.shot{position:relative;flex:none;width:96px;aspect-ratio:3/4;border-radius:15px;padding:2.5px;background:var(--story)}
+.shot i{display:block;width:100%;height:100%;border-radius:12.5px;border:2px solid #fff;background:#ddd center/cover;position:relative;overflow:hidden}
+.shot.h i:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.shot span{position:absolute;z-index:1;left:9px;right:9px;bottom:8px;font-size:10px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save{margin-top:16px;width:100%;height:48px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px var(--sans);display:flex;align-items:center;justify-content:center;gap:7px;border:0}
+.save svg{width:15px;height:15px}
+.more{display:block;text-align:center;font-size:13px;font-weight:600;margin-top:10px;color:var(--mute);text-decoration:none}
+/* avatars (post crops stand in for profile pics) */
+.av{display:flex;flex:none}
+.av i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#ddd center/cover;margin-left:-8px;box-shadow:0 0 0 1px var(--line)}
+.av i:first-child{margin-left:0}
+.cred{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.3;color:var(--mute)}
+.cred b{color:var(--ink);font-weight:600}
+
+/* 0 today */
+.o0 .when{margin-top:14px;font-size:13px;font-weight:600;color:var(--ink2)}
+.o0 .when em{font-style:normal;font-weight:500;color:var(--mute)}
+.o0 h4{font:400 32px/1 var(--serif);margin-top:5px}
+.o0 .line{font-size:15px;line-height:1.45;color:var(--ink2);margin-top:8px}
+.o0 .tags{display:flex;gap:6px;margin-top:12px}
+.pill{padding:4px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--s2);border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.pill.cr{background:#ffe7f2;border-color:#ffb3d6;color:var(--accent);overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* A kicker */
+.oA .kick{margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cat)}
+.oA .kick span{color:var(--mute)}
+.oA h4{font:400 34px/1 var(--serif);margin-top:6px}
+.oA .line{font-size:15px;line-height:1.45;color:var(--ink2);margin-top:8px}
+.oA .cred{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* B all Inter */
+.oB h4{font:800 25px/1.12 var(--sans);letter-spacing:-.035em;margin-top:16px}
+.oB .facts{margin-top:10px;display:grid;gap:7px}
+.oB .facts div{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--ink2)}
+.oB .facts svg{width:16px;height:16px;color:var(--mute);flex:none}
+.oB .facts .cat{display:inline-block;width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.oB .line{font-size:15px;line-height:1.45;color:var(--mute);margin-top:12px}
+.oB .cred{margin-top:14px}
+
+/* C editorial */
+.oC .meta{margin-top:16px;display:flex;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.oC .meta b{color:var(--cat)}
+.oC h4{font:400 40px/.95 var(--serif);letter-spacing:-.01em;margin-top:8px}
+.oC .deck{font:italic 400 20px/1.2 var(--serif);color:var(--ink2);margin-top:8px}
+.oC .by{margin-top:12px;font:italic 400 16px/1.3 var(--serif);color:var(--mute)}
+.oC .by b{font:600 13px var(--sans);font-style:normal;color:var(--ink)}
+
+/* D ticket */
+.oD .tk{display:flex;gap:14px;margin-top:16px;align-items:stretch}
+.oD .stub{flex:none;width:78px;border-radius:14px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 4px}
+.oD .stub small{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.oD .stub b{font:italic 400 22px/1 var(--serif);margin-top:2px}
+.oD h4{font:400 30px/1 var(--serif)}
+.oD .hood{font-size:13px;font-weight:500;color:var(--mute);margin-top:5px}
+.oD .line{font-size:15px;line-height:1.45;color:var(--ink2);margin-top:12px}
+.oD .cred{margin-top:12px}
+
+/* E creator first */
+.oE .top{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding-right:36px}
+.oE .top .cred{font-size:13.5px}
+.oE h4{font:400 32px/1 var(--serif);margin-top:14px}
+.oE .sub{margin-top:6px;font-size:13.5px;font-weight:500;color:var(--mute)}
+.oE .sub b{font-weight:600;color:var(--ink2)}
+.oE .sub .d{display:inline-block;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));margin-right:5px;vertical-align:1px}
+.oE .line{font-size:15px;line-height:1.45;color:var(--ink2);margin-top:10px}
+</style></head>
+<body>
+<header>
+<h1>The full card, five ways</h1>
+<p>Same card, same content. Today it mixes 4 type styles, 4 text colors and 2 pill styles in a small space, and the "Posted by" pill holds a sentence. Each option keeps the photos and Save and changes how the text around them is set. The round faces use post photos until we have creators' profile pictures.</p>
+</header>
+<div class="grid" id="g"></div>
+<template id="covers"></template>
+<script>
+const P=["../c/blossoms-of-light-0.jpg","../c/blossoms-of-light-1.jpg","../c/blossoms-of-light-2.jpg"];
+const H=["@helloitsyessy","@denverbotanicgardens","@datenightdenver"];
+const BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+const shots=h=>`<div class="shots">${P.map((p,i)=>`<span class="shot${h?" h":""}"><i style="background-image:url(${p})"></i>${h?`<span>${H[i]}</span>`:""}</span>`).join("")}</div>`;
+const av=`<span class="av">${P.map(p=>`<i style="background-image:url(${p})"></i>`).join("")}</span>`;
+const cred=`<div class="cred">${av}<span>Posted by <b>@ana.ventures</b>, <b>@arlaheep</b> and 11 others</span></div>`;
+const head=`<div class="grab"></div><span class="x">✕</span>`;
+const end=`<button class="save">${BK}Save</button><a class="more" href="#">Website ↗</a>`;
+const LINE="The holiday light walk at the Botanic Gardens, the most-posted lights in town this week.";
+const O=[
+ {k:"o0",n:"Today",h:"What's live now",
+  b:`${shots(1)}<p class="when">On now, evenings <em>· Cheesman Park</em></p><h4>Blossoms of Light</h4><p class="line">${LINE}</p><div class="tags"><span class="pill"><span class="dot"></span>holiday</span><span class="pill cr">Posted by @ana.ventures, @arlaheep +11</span></div>${end}`,
+  t:`<b>What's off:</b><ul><li>Handles cut off on the photos (…)</li><li>"On now" bold, the place light, then the serif title, then a gray line: four styles in 80px</li><li>Two pill styles; the pink one reads like a button</li></ul>`},
+ {k:"oA",n:"A",h:"Kicker + credit line",
+  b:`${shots(0)}<p class="kick">Holiday <span>· On now, evenings · Cheesman Park</span></p><h4>Blossoms of Light</h4><p class="line">${LINE}</p>${cred}${end}`,
+  t:`<b>Two fonts, three styles.</b> One small caps line on top carries category (in its color), when and where. Serif title, plain sentence. No pills: creators move to a line with faces, so the handles come off the photos.`},
+ {k:"oB",n:"B",h:"All Inter, app-like",
+  b:`${shots(0)}<h4>Blossoms of Light</h4><div class="facts"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>On now, evenings</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cheesman Park</div><div><span class="cat"></span>Holiday</div></div><p class="line">${LINE}</p>${cred}${end}`,
+  t:`<b>One font.</b> Bold title, then the facts as icon rows people can scan, like Airbnb or Partiful. Calmest, most "app". Loses some of the Denver This Week personality the serif gives.`},
+ {k:"oC",n:"C",h:"Editorial",
+  b:`${shots(0)}<p class="meta"><b>Holiday</b><span>On now, evenings</span><span>Cheesman Park</span></p><h4>Blossoms of Light</h4><p class="deck">${LINE}</p><p class="by">as posted by <b>@ana.ventures</b>, <b>@arlaheep</b> &amp; 11 others</p>${end}`,
+  t:`<b>Serif leads.</b> Bigger title, the line set as an italic deck like a magazine, credits in the same voice. Sans only for the tiny caps facts and the button. Most personality; the italic line is less quick to read.`},
+ {k:"oD",n:"D",h:"Ticket stub",
+  b:`${shots(0)}<div class="tk"><div class="stub"><small>On now</small><b>evenings</b></div><div><h4>Blossoms of Light</h4><p class="hood">Cheesman Park · Holiday</p></div></div><p class="line">${LINE}</p>${cred}${end}`,
+  t:`<b>When comes first.</b> A colored stub in the category gradient holds the date, so "is this on when I'm free?" is answered at a glance. Works best for dated events; places would show "any day".`},
+ {k:"oE",n:"E",h:"Creators first",
+  b:`<div class="top">${cred}</div>${shots(0)}<h4>Blossoms of Light</h4><p class="sub"><span class="d"></span><b>On now, evenings</b> · Cheesman Park</p><p class="line">${LINE}</p>${end}`,
+  t:`<b>Who posted it, on top.</b> Leads with the faces like a story row, then photos, title, one fact line. Fits "what Denver creators post", but pushes the title down.`}
+];
+document.getElementById("g").innerHTML=O.map(o=>`<section class="opt"><h3>${o.n}</h3><h2>${o.h}</h2><div class="ph"><div class="sheet ${o.k}">${head}${o.b}</div></div><div class="notes">${o.t}</div></section>`).join("");
+</script>
+</body></html>
