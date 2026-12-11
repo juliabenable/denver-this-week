@@ -204,6 +204,32 @@ a{color:inherit;text-decoration:none}
 .tswitch button{height:32px;min-width:32px;padding:0 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #d6d3cd;font-size:13px;font-weight:700;color:#161616}
 .tswitch button[aria-pressed=true]{background:#161616;color:#fff;box-shadow:none}
 .tswitch+small{display:block;margin-top:6px;font-size:12.5px}
+/* Bottom card per style (k0 = today's) */
+.dk .bd .av i{width:22px;height:22px;margin-left:-7px}.dk .bd .av i:first-child{margin-left:0}
+.dk .cr2{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;color:var(--mute);margin-top:auto}
+.dk .cr2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.dk .cr2 b{color:var(--ink);font-weight:600}
+.dk .art .chip{position:absolute;z-index:1;left:7px;bottom:7px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-size:10.5px;font-weight:700;text-transform:capitalize}
+.dk .art .chip i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.dk .art.clean:after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.kA .kick{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--k);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:34px}
+.kA .kick span{color:var(--mute)}.kA .kick .soon{color:var(--accent)}
+.kA h4{margin-top:5px}.kA .wh{margin-bottom:6px}
+.kB h4{font:800 16.5px/1.15 var(--sans);letter-spacing:-.03em;margin:1px 34px 6px 0}
+.kB .fr{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:17px}
+.kB .fr svg{width:13px;height:13px;color:var(--mute);flex:none}.kB .fr .soon{color:var(--accent)}
+.kC .meta{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:34px}
+.kC .meta b{color:var(--k)}
+.kC h4{font-size:22px;line-height:1;margin-top:5px}
+.kC .by{margin-top:auto;font:italic 400 14px/1.2 var(--serif);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kC .by b{font:600 11.5px var(--sans);color:var(--ink)}
+.kD .art .stub{position:absolute;z-index:1;left:7px;bottom:7px;right:7px;border-radius:11px;background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;text-align:center;padding:5px 2px 6px}
+.kD .art .stub small{display:block;font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.kD .art .stub b{position:static;display:block;font:italic 400 18px/1 var(--serif);text-transform:none;color:#fff}
+.kD h4{margin-top:1px;margin-right:34px}
+.kE .cr2{margin:0 34px 6px 0}.kE .av i:nth-child(3){display:none}
+.kE .sub{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
+.kE .sub b{font-weight:600;color:var(--ink2)}.kE .sub .soon{color:var(--accent)}
+.kE .sub .d{display:inline-block;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));margin-right:5px}
 .toast{position:absolute;z-index:1200;left:50%;top:calc(var(--st) + 72px);transform:translate(-50%,-10px);opacity:0;background:var(--pri);color:var(--priInk);font-size:13.5px;font-weight:600;padding:10px 15px;border-radius:999px;transition:.25s;white-space:nowrap;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -311,12 +337,30 @@ function recCard(x){const sv=isSaved(x.id),c=CC(x),q=x.by.find(b=>b.cap)||x.by[0
     <span class="bd"><span class="wn">${esc(x.hood||"Denver")}</span><h4>${esc(x.title)}</h4>${q&&q.cap?`<span class="q">“${esc(q.cap)}”</span>`:""}
     <span class="ft">${recBy(x)}</span></span>
     <button class="sv${sv?" on":""}" type="button" data-save="${x.id}" aria-label="${sv?"Saved":"Save"}">${sv?BK:BKO}</button></div>`}
+const TS={"0":"Today",a:"A",b:"B",c:"C",d:"D",e:"E"};
+const TN={"0":"Today","a":"Kicker + credit line","b":"All Inter","c":"Editorial","d":"Ticket stub","e":"Creators first"};
+let T=(new URLSearchParams(location.search).get("t")||"b").toLowerCase();if(!TS[T])T="b";
+const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
 function card(x){if(x.rec)return recCard(x);const sv=isSaved(x.id),sb=soonBit(x),c=CATS[x.cat]||CATS.added;
-  return `<div class="dk${x.id===sel?" on":""}" data-dk="${x.id}" role="button" tabindex="0" aria-label="${esc(x.title)}">
-    <span class="art" style="background-image:url(${cover(x)})"><u>${x.top?"★ pick":x.n?x.n+" posts":"new"}</u><b>${c[2]} ${esc(CATN[x.cat]||x.cat)}</b></span>
-    <span class="bd"><span class="wn">${esc(x.when)}${sb?` · <span class="soon">${sb}</span>`:""}</span><h4>${esc(x.title)}</h4><span class="wh">${esc(x.hood)}</span>
-    <span class="ft">${catPill(x)}${crPill(x)}</span></span>
-    <button class="sv${sv?" on":""}" type="button" data-save="${x.id}" aria-label="${sv?"Saved":"Save"}">${sv?BK:BKO}</button></div>`}
+  const cn=esc(CATN[x.cat]||x.cat),sbH=sb?` · <span class="soon">${sb}</span>`:"",cv=`--c1:${c[0]};--c2:${c[1]};--k:color-mix(in srgb,${c[0]} 72%,#16141c)`;
+  const by=x.by||[],n=by.length+(x.more||0),oth=n-1;
+  const av=`<span class="av">${(x.posts||[]).slice(0,3).map(p=>`<i style="background-image:url(${p.img})"></i>`).join("")}</span>`;
+  const who=by.length?`<b>${esc(by[0])}</b>${oth>0?` +${oth}`:""}`:"";
+  const cr=by.length?`<span class="cr2">${av}<span>${who}</span></span>`:"";
+  const chip=`<span class="chip"><i></i>${cn}</span>`;
+  const svb=`<button class="sv${sv?" on":""}" type="button" data-save="${x.id}" aria-label="${sv?"Saved":"Save"}">${sv?BK:BKO}</button>`;
+  const wrap=(art,bd)=>`<div class="dk k${T.toUpperCase()}${x.id===sel?" on":""}" data-dk="${x.id}" role="button" tabindex="0" aria-label="${esc(x.title)}" style="${cv}">${art}<span class="bd">${bd}</span>${svb}</div>`;
+  const art=inner=>`<span class="art clean" style="background-image:url(${cover(x)})">${inner}</span>`;
+  if(T==="0")return `<div class="dk${x.id===sel?" on":""}" data-dk="${x.id}" role="button" tabindex="0" aria-label="${esc(x.title)}">
+    <span class="art" style="background-image:url(${cover(x)})"><u>${x.top?"★ pick":x.n?x.n+" posts":"new"}</u><b>${c[2]} ${cn}</b></span>
+    <span class="bd"><span class="wn">${esc(x.when)}${sbH}</span><h4>${esc(x.title)}</h4><span class="wh">${esc(x.hood)}</span>
+    <span class="ft">${catPill(x)}${crPill(x)}</span></span>${svb}</div>`;
+  if(T==="a")return wrap(art(""),`<span class="kick">${cn} <span>· ${esc(x.when)}${sbH}</span></span><h4>${esc(x.title)}</h4><span class="wh">${esc(x.hood)}</span>${cr}`);
+  if(T==="b")return wrap(art(chip),`<h4>${esc(x.title)}</h4><span class="fr">${IC.clock}<span>${esc(x.when)}${sbH}</span></span><span class="fr">${IC.pin}${esc(x.hood)}</span>${cr}`);
+  if(T==="c")return wrap(art(""),`<span class="meta"><b>${cn}</b> · ${esc(x.when)}</span><h4>${esc(x.title)}</h4>${by.length?`<span class="by">as posted by ${who}</span>`:""}`);
+  if(T==="d")return wrap(art(`<span class="stub">${x.end?`<small>Until</small><b>${fmt(x.end)}</b>`:`<small>On</small><b>now</b>`}</span>`),`<h4>${esc(x.title)}</h4><span class="wh">${esc(x.hood)} · <span style="text-transform:capitalize">${cn}</span></span>${cr}`);
+  return wrap(art(""),`${cr}<h4>${esc(x.title)}</h4><span class="sub"><span class="d"></span><b>${esc(x.when)}</b>${sbH} · ${esc(x.hood)}</span>`);
+}
 function renderDeck(){$("#deck").innerHTML=shown().map(card).join("")}
 function setMode(m,keepSel){mode=m;document.querySelectorAll(".modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   close();const list=shown();if(!keepSel||!list.some(x=>x.id===sel))sel=list[0]&&list[0].id;renderDeck();if(map){drawPins(true);flyTo(BY[sel])}scrollDeckTo(sel,false)}
@@ -349,13 +393,9 @@ function openRec(x){const sv=isSaved(x.id),c=CC(x);{const sh=$("#sheet"),was=sh.
     <button class="save${sv?" done":""}" type="button" data-save="${x.id}">${sv?BK+"Saved":BKO+"Save"}</button>`;
   $("#sheet").scrollTop=0;$("#sheet").classList.add("show");
 }
-const TS={"0":"Today",a:"A",b:"B",c:"C",d:"D",e:"E"};
-const TN={"0":"Today","a":"Kicker + credit line","b":"All Inter","c":"Editorial","d":"Ticket stub","e":"Creators first"};
-let T=(new URLSearchParams(location.search).get("t")||"b").toLowerCase();if(!TS[T])T="b";
-const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
 function open(id){
   const x=BY[id];if(x.rec)return openRec(x);const sv=isSaved(id),sb=soonBit(x);
-  const c=CATS[x.cat]||CATS.added,cn=esc(CATN[x.cat]||x.cat),cv=`--c1:${c[0]};--c2:${c[1]};--k:${c[1]}`;
+  const c=CATS[x.cat]||CATS.added,cn=esc(CATN[x.cat]||x.cat),cv=`--c1:${c[0]};--c2:${c[1]};--k:color-mix(in srgb,${c[0]} 72%,#16141c)`;
   const sbH=sb?` · <span class="soon">${sb}</span>`:"";
   const shots=h=>`<div class="shots${h?"":" nh"}">${x.posts.map(p=>`<a class="shot" href="${esc(p.u)}" target="_blank" rel="noopener" aria-label="Open the post by ${esc(p.h)}"><i style="background-image:url(${p.img})"></i><span>${esc(p.h)}</span></a>`).join("")}</div>`;
   const by=x.by||[],n=by.length+(x.more||0),others=n-Math.min(2,by.length);
@@ -377,7 +417,7 @@ function open(id){
     ${x.link?`<a class="more" href="${esc(x.link)}" target="_blank" rel="noopener">Website ↗</a>`:""}`;
   sh.scrollTop=0;sh.classList.add("show");
 }
-function setT(t){T=t;const u=new URL(location);u.searchParams.set("t",t);history.replaceState(null,"",u);
+function setT(t){T=t;renderDeck();scrollDeckTo(sel,false);const u=new URL(location);u.searchParams.set("t",t);history.replaceState(null,"",u);
   document.querySelectorAll(".tswitch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
   const lab=document.querySelector(".tswitch+small");if(lab)lab.textContent=TN[t];
   const sh=$("#sheet");if(sh.classList.contains("show")&&sh.dataset.id&&!BY[sh.dataset.id].rec)open(sh.dataset.id);else{const f=ITEMS.find(x=>x.title==="Blossoms of Light")||ITEMS[0];open(f.id)}}
